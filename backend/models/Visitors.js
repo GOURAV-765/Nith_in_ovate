@@ -2,11 +2,12 @@ const mongoose = require("mongoose")
 
 const visitorsSchema = new mongoose.Schema({
    iD:{
-      type:Number,
+      type:String,
       default:1
    },
    noOfVisitors:{
-      type:Number
+      type:Number,
+      default:0
    },
    ips:[{
       type:String

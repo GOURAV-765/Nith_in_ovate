@@ -1,7 +1,7 @@
 const { timeStamp } = require("console")
 const mongoose = require("mongoose")
 
-const aiChatSchema = new mongoose.SchemaType({
+const aiChatSchema = new mongoose.Schema({
    user:{
       type:String,
    },
@@ -17,7 +17,7 @@ const aiChatSchema = new mongoose.SchemaType({
       }
    ]
 },{
-   timeStamp:true,
+   timeStamps:true,
 })
 
 

@@ -17,7 +17,7 @@ exports.AiChat = async (req, res) => {
       const lowerMsg = message.toLowerCase();
       if (lowerMsg.includes("projects")) promptData = JSON.stringify(AllData.projects, null, 2);
       else if (lowerMsg.includes("experience")) promptData = JSON.stringify(AllData.experience, null, 2);
-      else if (lowerMsg.includes("tools") || lowerMsg.includes("languages")) promptData = JSON.stringify(AllData.toolslanguage, null, 2);
+      else if (lowerMsg.includes("tools") || lowerMsg.includes("languages") || lowerMsg.includes("skills")) promptData = JSON.stringify(AllData.toolslanguage, null, 2);
       else promptData = JSON.stringify(AllData, null, 2);
       
 
@@ -32,7 +32,7 @@ exports.AiChat = async (req, res) => {
 
                Your role is to answer questions or explain details about him in a clear, engaging, and slightly professional tone. 
                Keep responses friendly, approachable, and easy to understand — but avoid sounding too casual or overly formal. 
-               Where helpful, provide examples or short summaries.
+               Where helpful, provide examples or short summaries and complete it in 100 words.
 
                Use the following portfolio data to guide your answer:
                ${promptData}
@@ -68,7 +68,11 @@ exports.AiChat = async (req, res) => {
       return res.status(200).json({
          success: true,
          message: "AI responded successfully",
-         data: response,
+         data: {
+            "DB response ":response,
+            "userMessage":message,
+            "AiResponse":aiResponse
+         },
       });
    }
    catch (e) {

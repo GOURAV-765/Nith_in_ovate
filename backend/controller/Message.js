@@ -17,6 +17,7 @@ exports.sendMessage = async(req,res)=>{
       })
 
       const receiverSocketId = getReceiverSocketId(receiverId);
+      console.log("receiver socket id" ,receiverSocketId)
       if(receiverSocketId) io.to(receiverSocketId).emit("newMessage",response);
 
       return res.status(200).json({
@@ -26,6 +27,7 @@ exports.sendMessage = async(req,res)=>{
       })
    }
    catch(e){
+      console.log(e);
       return res.status(500).json({message:"Error occured in sending Message"});
    }
 }

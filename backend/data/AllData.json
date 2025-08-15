@@ -1,0 +1,113 @@
+{
+   "name": "KS Nithin",
+   "title": "MERN Stack Developer",
+   "contact": {
+      "email": "nithin30302@gmail.com",
+      "linkedin": "https://linkedin.com/in/k-s-nithin",
+      "github": "https://github.com/Nithin0620"
+   },
+   "about": "Aspiring MERN Stack Developer passionate about building dynamic, scalable, and user-friendly applications. Experienced in backend and frontend development, real-time applications, and modern web technologies. Enjoys solving problems, collaborating in teams, and working on impactful projects.",
+   "education": [
+      {
+         "institution": "Maharaja Surajmal Institute of Technology",
+         "degree": "Bachelor of Technology in Information Technology",
+         "duration": "Aug 2024 – July 2028",
+         "cgpa": "9 CGPA",
+         "location": "New Delhi, Delhi",
+         "coursework": [
+         "Data Structures",
+         "Analysis of Algorithms",
+         "Web Development",
+         "Database Management",
+         "Blockchain",
+         "Software Methodology",
+         "Object-Oriented Programming",
+         "System Design"
+         ]
+      }
+   ],
+   "experience": [
+      {
+         "role": "Backend Developer",
+         "company": "EduSahayak – Code for Bharat Hackathon",
+         "duration": "July 2025",
+         "location": "New Delhi, India",
+         "details": [
+         "Developed REST APIs in Express.js for chatbot, YouTube fetch, PDF summaries, and flashcards.",
+         "Used MongoDB for session storage, message logs, and user-specific data persistence.",
+         "Collaborated with frontend team to serve live chatbot data and educational resources."
+         ]
+      },
+      {
+         "role": "Hackathon Participant",
+         "company": "Various National and College-level Hackathons",
+         "duration": "2024 – 2025",
+         "location": "New Delhi, India",
+         "details": [
+         "Participated in 5+ hackathons, including Code for Bharat, Code Kshetra, and institute-level tech fests.",
+         "Worked on real-world challenges in domains such as education, productivity, and AI using MERN stack and blockchain tools.",
+         "Handled backend integration, idea pitching, and live demo presentations under tight deadlines."
+         ]
+      },
+      {
+         "role": "Deputy Head, Web Development Department",
+         "company": "Microsoft Student Chapter – MSIT",
+         "duration": "July 2025 – Present",
+         "location": "New Delhi, Delhi",
+         "details": [
+         "Coordinate with web team to develop and maintain event pages and chapter websites.",
+         "Mentor junior developers, assist with debugging, and guide career planning.",
+         "Plan tasks collaboratively with the core team and track progress."
+         ]
+      }
+   ],
+   "projects": [
+      {
+         "title": "Bloggr App",
+         "technologies": ["MERN Stack", "Zustand", "JWT", "Cloudinary", "Tailwind CSS", "Socket.io"],
+         "duration": "July 2025",
+         "description": [
+         "Full-stack blog app with CRUD, likes, comments, filters, and profiles.",
+         "Real-time chat and push notifications using Socket.io.",
+         "REST APIs connected to MongoDB for user and post data."
+         ]
+      },
+      {
+         "title": "StudyNotion Platform",
+         "technologies": ["MERN Stack", "Razorpay", "JWT", "Cloudinary"],
+         "duration": "June 2025",
+         "description": [
+         "EdTech platform for instructors to create/manage courses and students to purchase learning content.",
+         "Secure login, video uploads, progress tracking, and course previews.",
+         "Payment integration via Razorpay."
+         ]
+      },
+      {
+         "title": "Chatter App",
+         "technologies": ["Node.js", "Express", "Socket.io", "MongoDB", "React"],
+         "duration": "July 2025",
+         "description": [
+         "Real-time chat app with public rooms and instant messaging.",
+         "User authentication and persistent chat storage via MongoDB.",
+         "Responsive UI built with React."
+         ]
+      },
+      {
+         "title": "Foodie Snake",
+         "technologies": ["HTML", "CSS", "JavaScript"],
+         "year": 2024,
+         "description": ["Browser-based snake game with a food collection mechanic."]
+      },
+      {
+         "title": "EduSahayak",
+         "technologies": ["MERN Stack", "AI"],
+         "year": 2025,
+         "description": ["AI-powered educational assistant for students."]
+      }
+   ],
+   "skills": {
+      "languages": ["C++", "C", "Solidity", "JavaScript", "TypeScript", "HTML", "CSS"],
+      "developer_tools": ["VS Code", "Git", "GitHub", "GitHub Copilot", "GitPod", "Postman", "Remix", "Render"],
+      "technologies_frameworks": ["React.js", "Next.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "Solidity", "Ethers.js", "Hardhat"]
+   }
+}
