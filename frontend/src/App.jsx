@@ -1,13 +1,74 @@
-import "./App.css";
+import React, { useState } from "react";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import CenterPart from "./components/CenterPart";
+import Squares from "./ReactBits/Squares";
+import SplashCursor from "./ReactBits/SplashCursor";
+import ClickSpark from "./ReactBits/ClickSpark";
+// import ProgressBar from "./components/ProgressBar"
 
-function App() {
+const App = () => {
+  const [loading, setLoading] = useState(true);
+  setTimeout(() => {
+    setLoading(false);
+  }, 5000);
+
+  if (loading) {
+    return (
+      <div className="flex items-center justify-center h-screen bg-black">
+        <svg
+          viewBox="0 0 600 150"
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-[500px] h-[150px]"
+        >
+          <text
+            x="50"
+            y="100"
+            fontSize="100"
+            fontFamily="'Great Vibes', cursive"
+            fill="none"
+            stroke="white"
+            strokeWidth="2"
+            className="animate-handwriting"
+          >
+            KS  Nithin
+          </text>
+        </svg>
+      </div>
+    );
+  }
   return (
-    <main className="flex justify-center gap-4 flex-col min-h-screen">
-      <h1 className="text-3xl text-center font-bold underline">React & Tailwind CSS Starter Pack</h1>
-      <p className="text-center text-xl">This is a starter pack for React & Tailwind CSS projects.</p>
-      <img src="https://bit.ly/3wsmzTy" alt="meme" className="mx-auto" />
-    </main>
+    <div className="min-h-screen page-fade min-w-full transition-all duration-500s ease-in-out flex justify-center absolute bg-black">
+      <ClickSpark
+        sparkColor="#f2d2fc"
+        sparkSize={28}
+        sparkRadius={60}
+        sparkCount={8}
+        duration={500}
+        extraScale={1.5}
+        easing="ease-in-out"
+      >
+        <SplashCursor />
+        <Squares
+          speed={0.65}
+          squareSize={40}
+          direction="diagonal"
+          borderColor="#91e4ff"
+          hoverFillColor="#222"
+        />
+
+        <div className="m-4">
+          {/* <ProgressBar/> */}
+
+          <Navbar />
+
+          <CenterPart />
+
+          <Footer />
+        </div>
+      </ClickSpark>
+    </div>
   );
-}
+};
 
 export default App;
