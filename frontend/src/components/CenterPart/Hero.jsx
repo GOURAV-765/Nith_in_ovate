@@ -30,17 +30,29 @@ const Hero = () => {
             </p>
           </div>
 
-          <div className="mt-20 max-w-xl">
-            <p className="text-xl font-nunito italic leading-relaxed">
-              <span className="font-extrabold">
-                Hi, <br />
-              </span>
-              I’m <span className="font-bold text-white">KS Nithin</span>, a
-              developer focused on web and blockchain technologies. My aim is to
-              craft innovative solutions that blend functionality with seamless
-              user experiences.
-            </p>
+          <div className="mt-10 max-w-xl z-20 space-y-4">
+
+            <div className="bg-gray-500/10 text-center backdrop-blur-sm text-lg font-bold text-white px-4 py-2 rounded-xl border-2 border-dashed border-gray-400/40">
+              Who’s Behind the Code? 👨‍💻 It’s Me, Nithin
+            </div>
+
+            <div className="bg-gray-500/10 rounded-3xl px-4 py-2 border border-white border-opacity-10">
+
+              <p className=" text-center text-xl font-semibold  text-white px-4 py-2 rounded-full ">
+                Who am I?
+              </p>
+
+              <p className="text-lg font-nunito italic leading-relaxed mt-4 text-gray-200">
+                <span className="font-extrabold">Hi, <br /></span>
+                I’m <span className="font-bold text-white">KS Nithin</span>, a developer working with 
+                <span className="text-teal-400 font-semibold"> MERN stack and blockchain technologies</span>. 
+                I enjoy building applications that are functional, user-friendly, and efficient, while 
+                always looking to improve my skills and explore new ideas.
+              </p>
+            </div>
           </div>
+
+
         </div>
       </div>
 

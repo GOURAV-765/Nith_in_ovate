@@ -4,8 +4,12 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=New+Tegomin&family=Playwrite+AU+SA:wght@300&family=Roboto:ital,wght@0,300;1,300&display=swap');
 
-
 @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
+
+::selection {
+  background-color: #4ffde6dc; 
+  color: #000;
+}
 
 @keyframes handwriting {
   from { stroke-dashoffset: 1000; }
