@@ -38,10 +38,10 @@ const App = () => {
     );
   }
   return (
-    <div className="min-h-screen page-fade min-w-full transition-all duration-500s ease-in-out flex justify-center absolute bg-black">
+    <div className="min-h-screen page-fade transition-all duration-500s ease-in-out flex justify-center absolute bg-black">
       <ClickSpark
         sparkColor="#f2d2fc"
-        sparkSize={28}
+        sparkSize={20}
         sparkRadius={60}
         sparkCount={8}
         duration={500}
@@ -57,12 +57,14 @@ const App = () => {
           hoverFillColor="#222"
         />
 
-        <div className="m-4">
+        <div className="overflow-x-hidden">
           {/* <ProgressBar/> */}
 
           <Navbar />
 
-          <CenterPart />
+            <CenterPart />
+          {/* <div className="overflow-y-scroll w-full h-full scroll-content">
+          </div> */}
 
           <Footer />
         </div>

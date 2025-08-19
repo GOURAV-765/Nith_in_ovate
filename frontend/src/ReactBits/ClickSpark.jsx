@@ -143,7 +143,7 @@ const ClickSpark = ({
     <div className="relative w-full h-full z-50 min-h-screen" onClick={handleClick}>
       <canvas
         ref={canvasRef}
-        className="w-full h-full block absolute top-0 left-0 select-none pointer-events-none"
+        className="w-full h-full z-[9999] block absolute top-0 left-0 select-none pointer-events-none"
       />
       {children}
     </div>

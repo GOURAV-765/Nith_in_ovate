@@ -146,19 +146,38 @@ export default function SkillGraph() {
   }, [setEdges]);
 
   return (
-    <div style={{ width: "100%", height: "600px" }}>
-      <ReactFlow
-        nodes={nodes}
-        edges={edges}
-        onNodesChange={onNodesChange}
-        onEdgesChange={onEdgesChange}
-        onNodeMouseEnter={onNodeMouseEnter}
-        onNodeMouseLeave={onNodeMouseLeave}
-        fitView
-      >
-        <Background variant="dots" color="rgba(255,255,255,0.50)" gap={20} size={1.5} />
-        <Controls />
-      </ReactFlow>
+    <div
+      style={{
+        width: "100%",
+        maxWidth: "100vw",
+        height: "600px",
+        minHeight: "400px",
+      }}
+    >
+      <style>
+        {`
+          @media (max-width: 600px) {
+            .skill-graph-container {
+              height: 400px !important;
+              min-height: 250px !important;
+            }
+          }
+        `}
+      </style>
+      <div className="skill-graph-container" style={{ width: "100%", height: "100%" }}>
+        <ReactFlow
+          nodes={nodes}
+          edges={edges}
+          onNodesChange={onNodesChange}
+          onEdgesChange={onEdgesChange}
+          onNodeMouseEnter={onNodeMouseEnter}
+          onNodeMouseLeave={onNodeMouseLeave}
+          fitView
+        >
+          <Background variant="dots" color="rgba(255,255,255,0.50)" gap={20} size={1.5} />
+          <Controls />
+        </ReactFlow>
+      </div>
     </div>
   );
 }
