@@ -96,11 +96,10 @@ const Projects = () => {
         </h1>
         <div className="absolute inset-0 bg-gradient-to-r border-gradient-to-r from-transparent via-slate-900/80 to-transparent pointer-events-none" />
       </div>
-      {/* <p className="text-white">Hello world</p> */}
       <div className="space-y-12">
         {
           projects.map((project,index)=>{
-            return <ProjectCard id={index} project={project}/>
+            return <ProjectCard key={index} id={index} project={project}/>
           })
         }
       </div>

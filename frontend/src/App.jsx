@@ -1,13 +1,23 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import CenterPart from "./components/CenterPart";
 import Squares from "./ReactBits/Squares";
 import SplashCursor from "./ReactBits/SplashCursor";
 import ClickSpark from "./ReactBits/ClickSpark";
+import { useGitHubStrore } from "./store/GithubStore";
 // import ProgressBar from "./components/ProgressBar"
 
 const App = () => {
+  const {fetchDetailsforGithub,fetchGitHubRepos,fetchGridData} = useGitHubStrore();
+  const fetchDetails = async()=>{
+    await fetchDetailsforGithub();
+    await fetchGitHubRepos();
+    await fetchGridData();
+  }
+  useEffect(()=>{
+    fetchDetails();
+  },[])
   const [loading, setLoading] = useState(true);
   setTimeout(() => {
     setLoading(false);
