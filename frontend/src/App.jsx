@@ -6,17 +6,26 @@ import Squares from "./ReactBits/Squares";
 import SplashCursor from "./ReactBits/SplashCursor";
 import ClickSpark from "./ReactBits/ClickSpark";
 import { useGitHubStrore } from "./store/GithubStore";
+import { useBackendStore } from "./store/Backend"; 
+import { useLeetcodeStore } from "./store/LeetcodeStore";
 // import ProgressBar from "./components/ProgressBar"
 
 const App = () => {
+  const {fetchSubmissionDetails} = useLeetcodeStore();
+  const {addProfileVisitor} = useBackendStore();
   const {fetchDetailsforGithub,fetchGitHubRepos,fetchGridData} = useGitHubStrore();
   const fetchDetails = async()=>{
     await fetchDetailsforGithub();
     await fetchGitHubRepos();
     await fetchGridData();
+    await fetchSubmissionDetails();
+  }
+  const addDetails = async()=>{
+    await addProfileVisitor();
   }
   useEffect(()=>{
     fetchDetails();
+    addDetails();
   },[])
   const [loading, setLoading] = useState(true);
   setTimeout(() => {
@@ -72,7 +81,7 @@ const App = () => {
 
           <Navbar />
 
-            <CenterPart />
+          <CenterPart />
           {/* <div className="overflow-y-scroll w-full h-full scroll-content">
           </div> */}
 

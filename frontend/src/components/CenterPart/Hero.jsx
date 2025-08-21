@@ -5,16 +5,18 @@ import { SiLeetcode } from "react-icons/si";
 import { IoDocumentAttach } from "react-icons/io5";
 import { FaArrowRight } from "react-icons/fa";
 import HoverPopupButton from "./HoverPopupButton";
+import { useBackendStore } from "../../store/Backend";
 
 const Hero = () => {
+  const {totalProfileViews} = useBackendStore();
   const shinyStyle =
     "bg-gradient-to-r from-rose-600 via-pink-400 to-fuchsia-300 bg-clip-text text-transparent animate-gradient";
 
   return (
     <div className="flex flex-col items-center gap-6 text-white relative w-full">
       <div className="absolute -top-2 -right-2 text-xs text-gray-200 text-right space-y-1  md:-top-4 md:right-0">
-        <p className={`${shinyStyle} opacity-90`}>
-          • Profile Visitors: <span className="font-semibold">{}</span>
+        <p className={`${shinyStyle} opacity-90`}> 
+          • Unique Profile Visitors: <span className="font-bold text-md">{totalProfileViews}</span>
         </p>
         <p className={`${shinyStyle} opacity-90`}>
           • Online: <span className="font-semibold">{}</span>

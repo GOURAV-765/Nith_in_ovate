@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import GitHubGrid from "./GitHubGrid";
 import { useGitHubStrore } from "../../store/GithubStore"; 
 import { ChevronDown } from "lucide-react";
+import LeetCode from "./LeetCode";
 
 const GithubLeetcode = () => {
   const {
@@ -31,6 +32,13 @@ const GithubLeetcode = () => {
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-slate-900/80 to-transparent pointer-events-none" />
       </div>
 
+      <div className="relative w-full mt-10 mb-3 flex items-center justify-center">
+        <h1 className="text-2xl z-10 my-1 font-bold ">
+          GitHub Stats:
+        </h1>
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-slate-900/80 to-transparent pointer-events-none" />
+      </div>
+
       <div className="mb-10">
         <GitHubGrid  Contri={Contri}/>
       </div>
@@ -39,7 +47,7 @@ const GithubLeetcode = () => {
         <div className="flex flex-col gap-5">
          <div className="flex gap-9">
            <div className="bg-black/70 border border-white border-opacity-50 rounded-xl h-32 w-32 pt-8 shadow-md text-center">
-              <div className="text-xl text-purple-400/90 font-bold">{NoofRepos + 4}</div>
+              <div className="text-xl text-purple-400/90 font-bold">{NoofRepos}</div>
               <div className="text-cyan-300 text-xl">Repos</div>
             </div>
             <div className="bg-black/70 border border-white border-opacity-50 rounded-xl  h-32 w-32 pt-8 shadow-md text-center">
@@ -104,6 +112,13 @@ const GithubLeetcode = () => {
           )}
         </div>
       </div>
+      <div className="relative w-full mt-10 mb-7 flex items-center justify-center">
+        <h1 className="text-2xl z-10 my-1 font-bold ">
+          LeetCode Stats:
+        </h1>
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-slate-900/80 to-transparent pointer-events-none" />
+      </div>
+      <LeetCode/>
     </div>
   );
 };

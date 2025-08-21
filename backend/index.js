@@ -9,6 +9,7 @@ const { app, server } = require("./config/Socketio.js");
 const AichatRoutes = require("./routes/AichatRoutes.js")
 const MessageRouter = require("./routes/MessageRouter.js")
 const VisitorRoutes = require("./routes/VisitorRoutes.js")
+const leetcodeRoutes = require('./routes/LeetcodeRoute.js');
 
 require("dotenv").config();
 
@@ -23,7 +24,7 @@ app.use(
     credentials: true,
   })
 );
-
+app.use('/api', leetcodeRoutes);
 app.use("/api/ai",AichatRoutes)
 app.use("/api/message",MessageRouter)
 app.use("/api/visitor",VisitorRoutes)
