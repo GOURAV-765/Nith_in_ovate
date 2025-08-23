@@ -18,9 +18,9 @@ const Contact = () => {
     emailjs
     .send(
       "service_5hp0ead",
-      "template_ny3bnul",
+      "template_f4t9pj6",
       { name, email, message },
-      "nithin30302@gmail.com"
+      "LOPPlYGJu3PC56i9V"
     )
     .then(() => {
       setStatus("done");
