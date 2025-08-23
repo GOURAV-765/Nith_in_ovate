@@ -3,6 +3,10 @@
   "version": "1.0.0",
   "description": "This is a starter pack for creating React projects with Tailwind CSS configured. It uses React version **18.2** and Tailwind CSS version **3.2**.",
   "main": "index.js",
+
+
+
+  
 "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "build":"npm install --prefix backend && npm install --prefix frontend && npm run build --prefix frontend",
