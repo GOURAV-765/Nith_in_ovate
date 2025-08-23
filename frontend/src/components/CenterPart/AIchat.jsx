@@ -53,15 +53,16 @@ const AIchat = ({ showChat, setShowChat }) => {
 
   return (
     <div
-      className={`
-            md:-translate-x-5 translate-x-5 z-[9999]
-              w-[80vw] h-[90vh]
-              md:${small 
-                ? ("w-[53vw] h-[70vh]")
-                : ("w-[70vw] h-[95vh] translate-y-14")}
-              transition-all duration-700 bg-black/80 backdrop-blur-sm border border-white/30 rounded-2xl shadow-[0px_8px_32px_rgba(0,255,255,0.3)] flex flex-col overflow-hidden
-            `}
-    >
+    className={`
+      md:-translate-x-5 translate-x-5 z-[9999]
+      ${small 
+        ? "w-[70vw] h-[90vh] md:w-[53vw] md:h-[70vh]" 
+        : "w-[85vw] h-[95vh] md:w-[70vw] md:h-[95vh] md:translate-y-14"}
+      transition-all duration-700 bg-black/80 backdrop-blur-sm 
+      border border-white/30 rounded-2xl 
+      shadow-[0px_8px_32px_rgba(0,255,255,0.3)] 
+      flex flex-col overflow-hidden
+    `}>
       <div className="flex justify-between items-center bg-slate-600 px-4 py-2">
         <div className="flex gap-2">
           <div

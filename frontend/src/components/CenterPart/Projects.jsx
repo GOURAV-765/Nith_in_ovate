@@ -7,7 +7,7 @@ const Projects = () => {
       title: "FreshWords Extension",
       description:
         "A web extension to summarize and humanize selected text from any website. No login required, but history persists across devices via UUID.",
-      video: "/videos/freshwords.mp4",
+      video: "./video/freshwords.mp4",
       features: [
         "Summarize and humanize any selected text on a webpage.",
         "Right-click → ‘Try with FreshWords’ via tooltip.",
@@ -24,7 +24,7 @@ const Projects = () => {
       title: "Bloggr App",
       description:
         "Full-stack blog app with CRUD, likes, comments, authentication, filters, and public profiles. Includes real-time chat and push notifications.",
-      video: "/videos/bloggr.mp4",
+      video: "./video/Bloggr.mp4",
       features: [
         "Built full-stack blog app with CRUD, likes, comments, auth, filters, and public profiles.",
         "Added real-time chat and push notifications using Socket.io.",
@@ -47,7 +47,7 @@ const Projects = () => {
       title: "StudyNotion Platform",
       description:
         "An EdTech platform for instructors to create/manage courses and students to purchase/access learning content.",
-      video: "/videos/studynotion.mp4",
+      video: "./video/studynotion.mp4",
       features: [
         "Implemented secure login, course video uploads, section creation, and purchases with Razorpay.",
         "Enabled course previews, progress tracking, and category-wise browsing.",
@@ -62,7 +62,7 @@ const Projects = () => {
       title: "Chatter App",
       description:
         "A real-time chat app with public rooms and instant messaging using Socket.io.",
-      video: "/videos/chatter.mp4",
+      video: "./video/chatter.mp4",
       features: [
         "Created real-time chat with Socket.io.",
         "Implemented authentication, session tracking, and chat persistence with MongoDB.",
@@ -76,7 +76,7 @@ const Projects = () => {
       title: "EduSahayak",
       description:
         "AI-powered educational app built during Code for Bharat Hackathon to provide students with personalized learning resources like chatbot help, YouTube lectures, PDF summaries, and flashcards.",
-      video: "/videos/edusahayak.mp4",
+      video: "./video/EduSahayak.mp4",
       features: [
         "Developed REST APIs in Express.js for chatbot, YouTube fetch, PDF summaries, and flashcards.",
         "Used MongoDB to handle session storage, message logs, and user-specific persistence.",

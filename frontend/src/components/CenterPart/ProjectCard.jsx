@@ -17,10 +17,10 @@ const ProjectCard = ({ project }) => {
 
       <div className="flex flex-col md:flex-row gap-6">
         {/* Left: Video + Stack + Buttons */}
-        <div className="flex w-full md:w-[50%] flex-col">
+        <div className="flex w-full md:w-[50%]  flex-col">
           <video
             src={project.video}
-            controls
+            
             autoPlay
             muted
             loop

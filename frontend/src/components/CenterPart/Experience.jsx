@@ -17,7 +17,7 @@ const Experience = () => {
         <div className="flex flex-col md:flex-row bg-black/40 border border-gray-700 rounded-2xl p-6 gap-4 md:gap-6">
           <div className="flex-shrink-0">
             <img 
-              src="" 
+              src="./images/msc.png" 
               alt="MSC" 
               className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover"
             />
@@ -41,7 +41,7 @@ const Experience = () => {
         <div className="flex flex-col md:flex-row bg-black/40 border border-gray-700 rounded-2xl p-6 shadow-md gap-4 md:gap-6">
           <div className="flex-shrink-0">
             <img 
-              src="" 
+              src="https://media.licdn.com/dms/image/v2/D4D22AQEgoOgI2w_4Dg/feedshare-shrink_2048_1536/B4DZUx_kSHGkAw-/0/1740300502910?e=1758758400&v=beta&t=yv0pDdSnEnyHiGqy5wHEHMQD4EALuzEjrDfy1KGyp7E" 
               alt="Hackathon" 
               className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover"
             />
