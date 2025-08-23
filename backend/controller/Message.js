@@ -1,5 +1,6 @@
 const Message = require("../models/Message")
 const {getReceiverSocketId , io} = require("../config/Socketio")
+const Visitors = require("../models/Visitors")
 
 exports.sendMessage = async(req,res)=>{
    try{
@@ -17,7 +18,7 @@ exports.sendMessage = async(req,res)=>{
       })
 
       const receiverSocketId = getReceiverSocketId(receiverId);
-      console.log("receiver socket id" ,receiverSocketId)
+      // console.log("receiver socket id" ,receiverSocketId)
       if(receiverSocketId) io.to(receiverSocketId).emit("newMessage",response);
 
       return res.status(200).json({
@@ -33,19 +34,20 @@ exports.sendMessage = async(req,res)=>{
 }
 
 
-exports.getMessages = async(req,res)=>{
-   try{
-      const {senderId,receiverId} = req.body;
-
-      if(!senderId || !receiverId) return res.status(400).json({message:"SenderId or receiverId is not available"});
-
+exports.getMessages = async (req, res) => {
+   try {
+      console.log(req.body)
+      const { senderId, receiverId } = req.body; // <-- Make sure this matches frontend
+      if (!senderId || !receiverId) {
+         return res.status(400).json({ message: "senderId and receiverId are required" });
+      }
 
       const response = await Message.find({
          $or:[
             { sender: senderId, receiver: receiverId },
             { sender: receiverId, receiver: senderId }
          ]
-      }).sort({ createdAt: 1 });;
+      }).sort({ createdAt: 1 });
 
       if(!response) return res.status(400).json({message:"Error in fetching past Messages"});
 
@@ -56,6 +58,32 @@ exports.getMessages = async(req,res)=>{
       })
    }
    catch(e){
+      console.log(e)
       return res.status(500).json({message:"Error occured in Fetching past Messages"});
+   }
+}
+
+
+exports.getUserForSideBar = async(req,res)=>{
+   try{
+      const response = await Visitors.findOne({ iD: 1 });
+
+      if(!response){
+         return res.status(400).json({
+            success:false,
+            message:"Eorror in retriving visitors",
+         })
+      }
+
+      return res.status(200).json({
+         success:true,
+         message:"retrived successfully",
+         data:response.ips
+      })
+
+
+   }
+   catch(e){
+      return res.status(500).json({message:"Error in getUserForSideBar controller"});
    }
 }

@@ -2,10 +2,11 @@ const express = require("express")
 
 const router = express.Router();
 
-const {sendMessage,getMessages} = require("../controller/Message");
+const {sendMessage,getMessages,getUserForSideBar} = require("../controller/Message");
 
 router.post("/sendmessage",sendMessage);
-router.get("/getmessages",getMessages);
+router.post('/getmessages', getMessages);
+router.get('/getuserforsidebar', getUserForSideBar);
 
 
 module.exports = router;

@@ -8,12 +8,14 @@ import ClickSpark from "./ReactBits/ClickSpark";
 import { useGitHubStrore } from "./store/GithubStore";
 import { useBackendStore } from "./store/Backend"; 
 import { useLeetcodeStore } from "./store/LeetcodeStore";
+import { useChatStore } from "./store/ChatStore";
 // import ProgressBar from "./components/ProgressBar"
 
 const App = () => {
   const {fetchSubmissionDetails} = useLeetcodeStore();
-  const {addProfileVisitor} = useBackendStore();
+  const {addProfileVisitor,getPreviosReq} = useBackendStore();
   const {fetchDetailsforGithub,fetchGitHubRepos,fetchGridData} = useGitHubStrore();
+  const {connectSocket,getUsersForSideBar} = useChatStore();
   const fetchDetails = async()=>{
     await fetchDetailsforGithub();
     await fetchGitHubRepos();
@@ -22,6 +24,9 @@ const App = () => {
   }
   const addDetails = async()=>{
     await addProfileVisitor();
+    await getPreviosReq();
+    await getUsersForSideBar();
+    await connectSocket();
   }
   useEffect(()=>{
     fetchDetails();
@@ -81,9 +86,9 @@ const App = () => {
 
           <Navbar />
 
+          <div className="overflow-y-scroll w-full h-full scroll-content">
           <CenterPart />
-          {/* <div className="overflow-y-scroll w-full h-full scroll-content">
-          </div> */}
+          </div>
 
           <Footer />
         </div>

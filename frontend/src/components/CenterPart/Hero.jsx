@@ -6,8 +6,9 @@ import { IoDocumentAttach } from "react-icons/io5";
 import { FaArrowRight } from "react-icons/fa";
 import HoverPopupButton from "./HoverPopupButton";
 import { useBackendStore } from "../../store/Backend";
-
+import { useChatStore } from "../../store/ChatStore";
 const Hero = () => {
+  const {onlineUsers} = useChatStore();
   const {totalProfileViews} = useBackendStore();
   const shinyStyle =
     "bg-gradient-to-r from-rose-600 via-pink-400 to-fuchsia-300 bg-clip-text text-transparent animate-gradient";
@@ -19,7 +20,7 @@ const Hero = () => {
           • Unique Profile Visitors: <span className="font-bold text-md">{totalProfileViews}</span>
         </p>
         <p className={`${shinyStyle} opacity-90`}>
-          • Online: <span className="font-semibold">{}</span>
+          • Online: <span className="font-semibold">{onlineUsers.length}</span>
         </p>
       </div>
 

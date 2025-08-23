@@ -5,7 +5,7 @@ exports.AddVisitors = async (req, res) => {
    try {
       let uid = req.body.userId || uuidv4();
 
-      // const response = await Visitors.create({iD:1,numberOfVisitors:0})
+      // const Visitor = await Visitors.create({iD:1,numberOfVisitors:0})
 
       const Visitor = await Visitors.findOne({ iD: 1 });
       if (!Visitor) {

@@ -12,7 +12,7 @@ const StatsCard = ({ username, rank, totalSubmissionNum }) => {
   const totalProblems = easy.count + medium.count + hard.count;
 
   return (
-    <div className="bg-gradient-to-r from-blue-100 to-purple-100 rounded-2xl shadow-md p-5 w-[320px]">
+    <div className="bg-gradient-to-r from-blue-100 to-purple-100 rounded-2xl -translate-x-8 md:translate-x-0 shadow-md p-5 w-[320px]">
       {/* Header */}
       <div className="flex items-center justify-between mb-4">
         <h1 className="text-lg font-semibold text-purple-600">{username}</h1>

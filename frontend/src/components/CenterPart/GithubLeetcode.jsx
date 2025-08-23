@@ -43,7 +43,7 @@ const GithubLeetcode = () => {
         <GitHubGrid  Contri={Contri}/>
       </div>
 
-      <div className="bg-black/40 mx-14  grid md:grid-cols-2 gap-6">
+      <div className="bg-black/40 md:mx-14 mx-0  grid md:grid-cols-2 gap-6">
         <div className="flex flex-col gap-5">
          <div className="flex gap-9">
            <div className="bg-black/70 border border-white border-opacity-50 rounded-xl h-32 w-32 pt-8 shadow-md text-center">

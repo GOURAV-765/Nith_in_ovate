@@ -4,6 +4,7 @@
   "private": true,
   "dependencies": {
     "concurrently": "^9.2.0",
+    "emailjs-com": "^3.2.0",
     "framer-motion": "^12.23.12",
     "leetcode-query": "^2.0.1",
     "lucide-react": "^0.539.0",
@@ -12,8 +13,10 @@
     "react-circular-progressbar": "^2.2.0",
     "react-dom": "^18.2.0",
     "react-force-graph": "^1.48.0",
+    "react-hot-toast": "^2.6.0",
     "react-scripts": "5.0.1",
     "reactflow": "^11.11.4",
+    "socket.io-client": "^4.8.1",
     "web-vitals": "^2.1.4"
   },
   "repository": {
