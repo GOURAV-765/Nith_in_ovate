@@ -139,7 +139,7 @@ export const useChatStore = create((set, get) => ({
       const socket = io(
          process.env.REACT_APP_MODE === "development"
          ? "http://localhost:4000"
-         :"http://localhost:4000",
+         :"",
          {
          query: { userId },
          withCredentials: true,
