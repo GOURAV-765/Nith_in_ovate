@@ -24,7 +24,7 @@ const GithubLeetcode = () => {
   const displayedRepos = showAll ? sortedRepos : sortedRepos.slice(0, 5);
 
   return (
-    <div className=" min-h-screen text-white py-6 px-4">
+    <div className=" min-h-screen text-white py-6 md:px-4 px-1">
       <div className="relative w-full flex items-center justify-center mb-8">
         <h1 className="md:text-3xl m-3 text-xl md:font-semibold font-medium text-white relative z-10">
           Learning&apos;s
@@ -43,7 +43,7 @@ const GithubLeetcode = () => {
         <GitHubGrid  Contri={Contri}/>
       </div>
 
-      <div className="bg-black/40 md:mx-14 mx-0  grid md:grid-cols-2 gap-6">
+      <div className="bg-black/40 md:mx-14 mr-2  grid md:grid-cols-2 gap-6">
         <div className="flex flex-col gap-5">
          <div className="flex gap-9">
            <div className="bg-black/70 border border-white border-opacity-50 rounded-xl h-32 w-32 pt-8 shadow-md text-center">

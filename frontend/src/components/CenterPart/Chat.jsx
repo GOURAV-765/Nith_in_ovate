@@ -167,10 +167,10 @@ const Chat = ({ setShowMessage }) => {
                isSmall
                ? isAdmin
                   ? "w-[80vw] h-[90vh] md:w-[70vw] md:h-[80vh]  md:translate-y-5"
-                  : "w-[70vw] h-[85vh] md:w-[53vw] md:h-[76vh]  md:translate-y-5"
+                  : "w-[70vw] h-[75vh] md:w-[53vw] md:h-[76vh]  md:translate-y-5"
                : isAdmin
                ? "w-[90vw] h-[95vh] md:w-[80vw] md:h-[95vh] md:translate-y-14"
-               : "w-[80vw] h-[90vh] md:w-[70vw] md:h-[95vh] md:translate-y-14"
+               : "w-[80vw] h-[75vh] md:w-[70vw] md:h-[95vh] md:translate-y-14"
             }
             transition-all duration-700 bg-black/80 backdrop-blur-sm 
             border border-white/30 rounded-2xl 

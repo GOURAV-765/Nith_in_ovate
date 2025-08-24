@@ -15,7 +15,7 @@ const CenterPart = () => {
   const [showMessage, setShowMessage] = useState(false);
 
   return (
-    <div className="w-full flex md:mx-[12%] mx-[2%] justify-center items-center min-h-screen relative">
+    <div className="w-full flex md:mx-[12%] mx-[1%] justify-center items-center min-h-screen relative">
       <div className="sm:w-[75%] w-[96vw] sm:ml-0 mx-auto min-h-screen z-10 my-20 rounded-[2rem] bg-black bg-opacity-80 shadow-2xl flex flex-col gap-6 md:p-10 p-5 border border-yellow-50 border-opacity-50">
         <div id="home" className="rounded-2xl shadow-lg">
           <Hero />

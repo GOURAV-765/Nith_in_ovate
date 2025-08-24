@@ -7,9 +7,11 @@ const server = http.createServer(app);
 
 const io = new Server(server, {
    cors: {
-      origin: process.env.NODE_ENV === 'development'
-        ? "http://localhost:3000"
-        : "https://nithin-5pwd.onrender.com",
+      origin: 
+      // process.env.NODE_ENV === 'development'
+      //   ? "http://localhost:3000"
+      //   : 
+        "https://nithin-5pwd.onrender.com",
       credentials: true,
    },
 });
