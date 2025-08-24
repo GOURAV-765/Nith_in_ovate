@@ -32,9 +32,9 @@ exports.AiChat = async (req, res) => {
 
                Your role is to answer questions or explain details about him in a clear, engaging, and slightly professional tone. 
                Keep responses friendly, approachable, and easy to understand — but avoid sounding too casual or overly formal. 
-               Where helpful, provide examples or short summaries and complete it in 100 words.
+               Where helpful, provide examples or short summaries and complete it in 100 - 200  words.
 
-               Use the following portfolio data to guide your answer:
+               Use the following portfolio data to guide your answer:   dont answer any irreevent question insted say pls ask relevent queston that i can answer
                ${promptData}
 
                Now, answer the visitor’s question:
