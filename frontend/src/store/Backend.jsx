@@ -29,6 +29,12 @@ export const useBackendStore = create((set, get) => ({
          //   {message: msg,
          //   userId: localStorage.getItem("userId"),
          // })
+         set({
+            AiMessages:[
+               ...get().AiMessages,
+               {User:msg}
+            ]
+         })
          const response = await axios.post(`${BASE_URL}/ai/airequest`, {
          message: msg,
          userId: localStorage.getItem("userId"),
@@ -39,7 +45,6 @@ export const useBackendStore = create((set, get) => ({
          set({
             AiMessages: [
                ...get().AiMessages,
-               { user: response.data.userMessage },
                { ai: response.data.AiResponse },
             ],
          });

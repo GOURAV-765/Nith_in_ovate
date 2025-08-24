@@ -53,16 +53,19 @@ const AIchat = ({ showChat, setShowChat }) => {
 
   return (
     <div
-    className={`
+      className={`
       md:-translate-x-5 translate-x-5 z-[9999]
-      ${small 
-        ? "w-[85vw] h-[70vh] translate-y-10 translate-x-[4rem] md:w-[53vw] md:h-[70vh]" 
-        : "w-[88vw]  h-[80vh] translate-y-10 translate-x-[4rem] md:w-[70vw] md:h-[95vh] md:translate-y-14"}
+      ${
+        small
+          ? "w-[85vw] h-[70vh] translate-y-10 translate-x-[4rem] md:w-[53vw] md:h-[70vh]"
+          : "w-[88vw]  h-[80vh] translate-y-10 translate-x-[4rem] md:w-[70vw] md:h-[95vh] md:translate-y-14"
+      }
       transition-all duration-700 bg-black/80 backdrop-blur-sm 
       border border-white/30 rounded-2xl 
       shadow-[0px_8px_32px_rgba(0,255,255,0.3)] 
       flex flex-col overflow-hidden
-    `}>
+    `}
+    >
       <div className="flex justify-between items-center bg-slate-600 px-4 py-2">
         <div className="flex gap-2">
           <div
@@ -100,31 +103,41 @@ const AIchat = ({ showChat, setShowChat }) => {
             No messages yet
           </p>
         ) : (
-          renderMessages
+          <>
+            {renderMessages}
+            {loading && (
+              <div className="flex justify-start">
+                <div className="bg-blue-200 text-gray-900 px-3 py-2 rounded-t-2xl rounded-br-2xl max-w-[70%] shadow flex items-center gap-2">
+                  <span className="w-2 h-2 bg-gray-600 rounded-full animate-bounce"></span>
+                  <span className="w-2 h-2 bg-gray-600 rounded-full animate-bounce delay-150"></span>
+                  <span className="w-2 h-2 bg-gray-600 rounded-full animate-bounce delay-300"></span>
+                </div>
+              </div>
+            )}
+          </>
         )}
       </div>
 
-     <div className="border-t p-3 flex items-center gap-2 bg-black">
-  <input
-    onChange={(e) => setMsg(e.target.value)}
-    type="text"
-    value={msg}
-    placeholder="Enter your question..."
-    className="flex-1 min-w-0 bg-black text-yellow-50 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-    onKeyDown={(e) => {
-      if (e.key === "Enter") handleSendMessage();
-    }}
-    disabled={loading}
-  />
-  <button
-    onClick={handleSendMessage}
-    className="flex-shrink-0 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition"
-    disabled={loading}
-  >
-    {loading ? "loading..." : "send"}
-  </button>
-</div>
-
+      <div className="border-t p-3 flex items-center gap-2 bg-black">
+        <input
+          onChange={(e) => setMsg(e.target.value)}
+          type="text"
+          value={msg}
+          placeholder="Enter your question..."
+          className="flex-1 min-w-0 bg-black text-yellow-50 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+          onKeyDown={(e) => {
+            if (e.key === "Enter") handleSendMessage();
+          }}
+          disabled={loading}
+        />
+        <button
+          onClick={handleSendMessage}
+          className="flex-shrink-0 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition"
+          disabled={loading}
+        >
+          Send
+        </button>
+      </div>
     </div>
   );
 };
