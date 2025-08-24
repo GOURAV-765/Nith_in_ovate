@@ -27,7 +27,7 @@ export const useGitHubStrore  = create((set,get)=>({
          });
       }
       catch(e){
-         console.log("Error in fetching github details.");
+         // console.log("Error in fetching github details.");
       }
    },
    fetchGitHubRepos : async()=>{
@@ -36,7 +36,7 @@ export const useGitHubStrore  = create((set,get)=>({
          set({repos: response.data});
       }
       catch(e){
-         console.log("Error in fetching github Repos.");
+         // console.log("Error in fetching github Repos.");
       }
    },
    fetchGridData : async () => {
@@ -76,7 +76,7 @@ export const useGitHubStrore  = create((set,get)=>({
          });
       } 
       catch (e) {
-         console.error("Error fetching GitHub data:", e.response?.data || e.message);
+         // console.error("Error fetching GitHub data:", e.response?.data || e.message);
       }
    }
 })) 

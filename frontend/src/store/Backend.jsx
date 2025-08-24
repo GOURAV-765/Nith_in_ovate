@@ -19,7 +19,7 @@ export const useBackendStore = create((set, get) => ({
       set({ totalProfileViews: response.data.data.noOfVisitors });
       if (userId === null) localStorage.setItem("userId", response.data.uuid);
     } catch (e) {
-      console.log(e);
+      // console.log(e);
     }
   },
 
@@ -40,7 +40,7 @@ export const useBackendStore = create((set, get) => ({
          userId: localStorage.getItem("userId"),
          });
 
-         console.log("response",response)
+         // console.log("response",response)
          
          set({
             AiMessages: [
@@ -52,7 +52,7 @@ export const useBackendStore = create((set, get) => ({
             return true;
          }
       } catch (e) {
-         console.log(e);
+         // console.log(e);
       }
    },
    getPreviosReq : async()=>{
@@ -60,18 +60,18 @@ export const useBackendStore = create((set, get) => ({
          // console.log({userId: localStorage.getItem("userId")})
          const response = await axios.get(`${BASE_URL}/ai/getpreviousrequests/${localStorage.getItem("userId")}`);
 
-         console.log("response",response)
+         // console.log("response",response)
          
          if(response.data.data[0]){
             set({AiMessages:response.data.data[0].message});
          }
-         console.log("Ai Message:",get().AiMessages)
+         // console.log("Ai Message:",get().AiMessages)
          if(response){
             return true;
          }
       } 
       catch (e) {
-         console.log(e);
+         // console.log(e);
       }
    }
 }));

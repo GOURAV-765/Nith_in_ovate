@@ -28,7 +28,7 @@ exports.sendMessage = async(req,res)=>{
       })
    }
    catch(e){
-      console.log(e);
+      // console.log(e);
       return res.status(500).json({message:"Error occured in sending Message"});
    }
 }
@@ -36,7 +36,7 @@ exports.sendMessage = async(req,res)=>{
 
 exports.getMessages = async (req, res) => {
    try {
-      console.log(req.body)
+      // console.log(req.body)
       const { senderId, receiverId } = req.body; // <-- Make sure this matches frontend
       if (!senderId || !receiverId) {
          return res.status(400).json({ message: "senderId and receiverId are required" });
@@ -58,7 +58,7 @@ exports.getMessages = async (req, res) => {
       })
    }
    catch(e){
-      console.log(e)
+      // console.log(e)
       return res.status(500).json({message:"Error occured in Fetching past Messages"});
    }
 }

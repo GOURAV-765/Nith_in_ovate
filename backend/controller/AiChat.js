@@ -76,7 +76,7 @@ exports.AiChat = async (req, res) => {
       });
    }
    catch (e) {
-      console.error(e);
+      // console.error(e);
       return res.status(500).json({ message: "Error in AI messaging" });
    }
 };
@@ -85,7 +85,7 @@ exports.AiChat = async (req, res) => {
 exports.getPreviosRequests = async(req,res)=>{
    try{
       const {userId} = req.params;
-      console.log("uid:",userId)
+      // console.log("uid:",userId)
       if(!userId) return res.status(400).json({message:"User id is required"});
 
       const response = await AiChat.find({user:userId}).sort({createdAt:1});
@@ -97,7 +97,7 @@ exports.getPreviosRequests = async(req,res)=>{
       })
    }
    catch(e){
-      console.log(e);
+      // console.log(e);
       return res.status(500).json({message:"Error in fetching Ai previous messages"});
    }
 }

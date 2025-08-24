@@ -29,7 +29,7 @@ exports.AddVisitors = async (req, res) => {
          uuid: uid,
       });
    } catch (e) {
-      console.error(e);
+      // console.error(e);
       return res.status(500).json({ message: "Error in updating Visitor" });
    }
 };
@@ -58,7 +58,7 @@ exports.removeOnline = async (req, res) => {
          uuid: userId,
       });
    } catch (e) {
-      console.error(e);
+      // console.error(e);
       return res.status(500).json({ message: "Error in updating Online User" });
    }
 };

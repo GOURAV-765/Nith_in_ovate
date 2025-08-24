@@ -45,7 +45,7 @@ export const useChatStore = create((set, get) => ({
             receiverId: Id,
          });
 
-         console.log("response get messgae,",response)
+         // console.log("response get messgae,",response)
 
          if (response?.data?.success) {
          set({ messages: response.data.data });
@@ -97,7 +97,7 @@ export const useChatStore = create((set, get) => ({
             receiverId: Id,
             message:msg
          });
-         console.log("response sen message,",response)
+         // console.log("response sen message,",response)
          if(response.data.success){
             return true;
          }
@@ -119,13 +119,13 @@ export const useChatStore = create((set, get) => ({
       try{
          const response = await axios.get(`${BASE_URL}/message/getuserforsidebar`);
          const users  = response.data.data;
-         console.log("users",users);
+         // console.log("users",users);
          set({users:users});
 
          return users;
       }
       catch(e){
-         console.log(e);
+         // console.log(e);
          return [];
       }
    },

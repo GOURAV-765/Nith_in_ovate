@@ -20,7 +20,7 @@ export const useLeetcodeStore = create((set, get) => ({
       set({recentSubmission:response.data.user.recentSubmissionList});
       // console.log("Data is:", response.data.user.recentSubmissionList);
     } catch (e) {
-      console.log(e);
+      // console.log(e);
     }
   }
 }));

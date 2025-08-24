@@ -100,7 +100,7 @@ const Chat = ({ setShowMessage }) => {
         const users = await getUsersForSideBar();
         setSidebarUsers(users || []);
       } catch (error) {
-        console.error("Error fetching users:", error);
+        // console.error("Error fetching users:", error);
       } finally {
         setUsersLoaded(true);
         loadingUsersRef.current = false;
@@ -124,7 +124,7 @@ const Chat = ({ setShowMessage }) => {
       // Optimized message reload with shorter delay
       setTimeout(() => getMessages(receiverId), 50);
     } catch (error) {
-      console.error("Error sending message:", error);
+      // console.error("Error sending message:", error);
       setMessage(currentMessage); // Restore message on error
     } finally {
       setIsLoading(false);

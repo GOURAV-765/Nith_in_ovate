@@ -29,7 +29,7 @@ const Contact = () => {
       setMessage("");
     })
     .catch((err) => {
-      console.error(err);
+      // console.error(err);
       setStatus("form");
     });
 
