@@ -25,7 +25,7 @@ const LeetCode = () => {
    const recent5 = recentSubmission.slice(0, 5);
 
    // calendar data
-   const calData = JSON.parse(leetcodeCalender);
+   const calData = JSON.parse(leetcodeCalender || "{}");
 
    // sort timestamps ascending
    const entries = Object.entries(calData).sort(

@@ -6,7 +6,7 @@ const BASE_URL = process.env.NODE_ENV === 'development'
   : "/api";
 
 export const useLeetcodeStore = create((set, get) => ({
-  leetcodeCalender:"",
+  leetcodeCalender:"{}",
   recentSubmission:[],
   ranking:0,
   submissions:[],
