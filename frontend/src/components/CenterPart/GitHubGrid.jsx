@@ -25,7 +25,7 @@ const GitHubGrid = ({ Contri }) => {
     return formattedDate;
   }
 
-  const getColor = (count) => {
+  const getColor = (count ) => {
     if (count === 0) return shades[0];
     if (count < 3) return shades[1];
     if (count < 6) return shades[2];
