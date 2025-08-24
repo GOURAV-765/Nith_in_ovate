@@ -62,7 +62,7 @@ const App = () => {
     );
   }
   return (
-    <div className="min-h-screen page-fade transition-all duration-500s ease-in-out flex justify-center absolute bg-black">
+    <div className="min-h-screen overflow-x-hidden page-fade transition-all duration-500s ease-in-out flex justify-center bg-black">
       <ClickSpark
         sparkColor="#f2d2fc"
         sparkSize={20}
@@ -86,7 +86,7 @@ const App = () => {
 
           <Navbar />
 
-          <div className="overflow-y-scroll w-full h-full scroll-content">
+          <div className="overflow-y-scroll overflow-x-hidden w-full h-full scroll-content">
           <CenterPart />
           </div>
 
