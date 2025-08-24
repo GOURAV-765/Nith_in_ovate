@@ -105,14 +105,17 @@ const CenterPart = () => {
         </button>
 
         {openMenu && (
-          <div className="absolute bottom-14 right-0 flex flex-col gap-3 bg-black bg-opacity-80 border border-yellow-200 border-opacity-20 p-3 rounded-xl shadow-lg">
+          <div className="absolute z-40 bottom-14 right-0 flex flex-col gap-3 bg-black bg-opacity-80 border border-yellow-200 border-opacity-20 p-3 rounded-xl shadow-lg">
             <div
-              onClick={() => setShowChat(!showChat)}
+              onClick={() => { 
+                  setShowChat(!showChat);
+                 setOpenMenu(!openMenu);}  }
               className="h-10 w-10 flex items-center justify-center bg-gray-800 rounded-md shadow-lg text-white cursor-pointer"
             >
               <BotMessageSquare />
             </div>
-            <div onClick={()=>setShowMessage(!showMessage)} className="h-10 w-10 flex items-center justify-center bg-gray-800 rounded-md shadow-lg text-white">
+            <div onClick={()=>{setShowMessage(!showMessage) ;
+               setOpenMenu(!openMenu);}} className="h-10 w-10 flex items-center justify-center bg-gray-800 rounded-md shadow-lg text-white">
               <MessagesSquare />
             </div>
           </div>

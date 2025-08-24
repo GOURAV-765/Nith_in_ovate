@@ -56,8 +56,8 @@ const AIchat = ({ showChat, setShowChat }) => {
     className={`
       md:-translate-x-5 translate-x-5 z-[9999]
       ${small 
-        ? "w-[70vw] h-[90vh] md:w-[53vw] md:h-[70vh]" 
-        : "w-[85vw] h-[95vh] md:w-[70vw] md:h-[95vh] md:translate-y-14"}
+        ? "w-[85vw] h-[70vh] translate-y-10 translate-x-[4rem] md:w-[53vw] md:h-[70vh]" 
+        : "w-[88vw]  h-[80vh] translate-y-10 translate-x-[4rem] md:w-[70vw] md:h-[95vh] md:translate-y-14"}
       transition-all duration-700 bg-black/80 backdrop-blur-sm 
       border border-white/30 rounded-2xl 
       shadow-[0px_8px_32px_rgba(0,255,255,0.3)] 
@@ -104,26 +104,27 @@ const AIchat = ({ showChat, setShowChat }) => {
         )}
       </div>
 
-      <div className="border-t p-3 flex gap-2 bg-black">
-        <input
-          onChange={(e) => setMsg(e.target.value)}
-          type="text"
-          value={msg}
-          placeholder="Enter your question..."
-          className="flex-1 bg-black text-yellow-50 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 :ring-indigo-500"
-          onKeyDown={(e) => {
-            if (e.key === "Enter") handleSendMessage();
-          }}
-          disabled={loading}
-        />
-        <button
-          onClick={handleSendMessage}
-          className="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition"
-          disabled={loading}
-        >
-          {loading ? "loading..." : "send"}
-        </button>
-      </div>
+     <div className="border-t p-3 flex items-center gap-2 bg-black">
+  <input
+    onChange={(e) => setMsg(e.target.value)}
+    type="text"
+    value={msg}
+    placeholder="Enter your question..."
+    className="flex-1 min-w-0 bg-black text-yellow-50 rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+    onKeyDown={(e) => {
+      if (e.key === "Enter") handleSendMessage();
+    }}
+    disabled={loading}
+  />
+  <button
+    onClick={handleSendMessage}
+    className="flex-shrink-0 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition"
+    disabled={loading}
+  >
+    {loading ? "loading..." : "send"}
+  </button>
+</div>
+
     </div>
   );
 };
