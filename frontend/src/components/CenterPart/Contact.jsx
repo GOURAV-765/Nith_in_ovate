@@ -133,7 +133,7 @@ const Contact = () => {
                 className="w-full flex justify-center gap-3 items-center py-3 group bg-cyan-500 hover:bg-cyan-600 transition text-white rounded-lg shadow-md"
               >
                 Send Message{" "}
-                <FaPaperPlane className="group-hover:translate-x-3group-hover:scale-125 group-hover:-translate-y-3 transition-all duration-500" />
+                <FaPaperPlane className="group-hover:translate-x-3 group-hover:scale-125 group-hover:-translate-y-3 transition-all duration-500" />
               </button>
             </form>
           )}
