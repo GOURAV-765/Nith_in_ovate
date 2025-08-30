@@ -3,7 +3,7 @@ import { useBackendStore } from "../../store/Backend";
 import { IoClose } from "react-icons/io5";
 import { FiMinus } from "react-icons/fi";
 import { LuMaximize2 } from "react-icons/lu";
-
+import {Loader} from "lucide-react"
 const AIchat = ({ showChat, setShowChat }) => {
   const [small, setSmall] = useState(true);
   const { askAI, AiMessages, getPreviosReq } = useBackendStore();
@@ -11,7 +11,7 @@ const AIchat = ({ showChat, setShowChat }) => {
   const [loading, setLoading] = useState(false);
   const lastMsg = useRef();
   useEffect(() => {
-    getPreviosReq();
+    // getPreviosReq();
     if (lastMsg.current) {
       lastMsg.current.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -97,7 +97,7 @@ const AIchat = ({ showChat, setShowChat }) => {
         <div className="rounded-full w-3 h-3 bg-blue-300 animate-pulse"></div>
       </div>
 
-      <div className="flex-1 overflow-y-auto p-4 space-y-3">
+      <div className="flex-1 overflow-y-auto bg-black/20 p-4 space-y-3">
         {!AiMessages || AiMessages.length === 0 ? (
           <p className="text-white font-bold z-50 text-sm italic text-center">
             No messages yet
@@ -130,13 +130,17 @@ const AIchat = ({ showChat, setShowChat }) => {
           }}
           disabled={loading}
         />
-        <button
-          onClick={handleSendMessage}
-          className="flex-shrink-0 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition"
-          disabled={loading}
-        >
-          Send
-        </button>
+        {loading ? (
+          <div className="animate-spin text-indigo-500 px-4 py-2"><Loader/></div>
+        ) : (
+          <button
+            onClick={handleSendMessage}
+            className="flex-shrink-0 bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition"
+            disabled={loading}
+          >
+            {loading ? "Loading" : "Send"}
+          </button>
+        )}
       </div>
     </div>
   );

@@ -72,7 +72,8 @@ const App = () => {
         extraScale={1.5}
         easing="ease-in-out"
       >
-        <SplashCursor />
+        <SplashCursor/>
+
         <Squares
           speed={0.65}
           squareSize={40}

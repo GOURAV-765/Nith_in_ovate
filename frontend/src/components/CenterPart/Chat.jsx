@@ -9,6 +9,7 @@ import { IoClose } from "react-icons/io5";
 import { FiMinus, FiSearch, FiUsers } from "react-icons/fi";
 import { useChatStore } from "../../store/ChatStore";
 import { LuMaximize2 } from "react-icons/lu";
+import {Loader} from "lucide-react"
 
 const Chat = ({ setShowMessage }) => {
   const [isSmall, setIsSmall] = useState(true);
@@ -68,15 +69,15 @@ const Chat = ({ setShowMessage }) => {
   }, [messages, userId]);
 
   // Load messages when receiver changes - with debouncing
-  useEffect(() => {
-    if (!receiverId) return;
+  // useEffect(() => {
+  //   if (!receiverId) return;
 
-    const timeoutId = setTimeout(() => {
-      getMessages(receiverId);
-    }, 50);
+  //   const timeoutId = setTimeout(() => {
+  //     getMessages(receiverId);
+  //   }, 50);
 
-    return () => clearTimeout(timeoutId);
-  }, [receiverId, getMessages]);
+  //   return () => clearTimeout(timeoutId);
+  // }, [receiverId, getMessages]);
 
   // Optimized auto scroll - only when messages actually change
   useEffect(() => {
@@ -121,7 +122,6 @@ const Chat = ({ setShowMessage }) => {
 
     try {
       await sendMessage({ Id: receiverId, msg: currentMessage });
-      // Optimized message reload with shorter delay
       setTimeout(() => getMessages(receiverId), 50);
     } catch (error) {
       // console.error("Error sending message:", error);
@@ -164,13 +164,13 @@ const Chat = ({ setShowMessage }) => {
         className={`
             md:-translate-x-5 translate-x-5 z-[9999]
             ${
-               isSmall
-               ? isAdmin
+              isSmall
+                ? isAdmin
                   ? "w-[80vw] h-[90vh] md:w-[70vw] md:h-[80vh]  md:translate-y-5"
                   : "w-[85vw] h-[70vh] translate-y-10 translate-x-[4rem] md:w-[53vw] md:h-[76vh]  md:translate-y-5"
-               : isAdmin
-               ? "w-[90vw] h-[95vh] md:w-[80vw] md:h-[95vh] md:translate-y-14"
-               : "w-[88vw] h-[80vh] translate-y-10 translate-x-[4rem] md:w-[70vw] md:h-[95vh] md:translate-y-14"
+                : isAdmin
+                ? "w-[90vw] h-[95vh] md:w-[80vw] md:h-[95vh] md:translate-y-14"
+                : "w-[88vw] h-[80vh] translate-y-10 translate-x-[4rem] md:w-[70vw] md:h-[95vh] md:translate-y-14"
             }
             transition-all duration-700 bg-black/80 backdrop-blur-sm 
             border border-white/30 rounded-2xl 
@@ -264,7 +264,7 @@ const Chat = ({ setShowMessage }) => {
                 onClick={() => setIsSmall(false)}
                 className="bg-[#28C940] cursor-pointer rounded-full h-3 w-3 flex items-center justify-center hover:scale-110 transition-transform"
               >
-                 <span className="opacity-0 group-hover:opacity-100 text-black">
+                <span className="opacity-0 group-hover:opacity-100 text-black">
                   <LuMaximize2 size={8} />
                 </span>
               </div>
@@ -312,20 +312,27 @@ const Chat = ({ setShowMessage }) => {
                 onKeyDown={handleKeyDown}
                 disabled={isLoading}
               />
-              <button
-                onClick={handleSendMessage}
-                className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-3 rounded-xl hover:from-blue-700 hover:to-blue-800 transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-lg font-medium"
-                disabled={isLoading || !message.trim()}
-              >
-                {isLoading ? (
-                  <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
-                    <span className="text-xs">Sending...</span>
-                  </div>
-                ) : (
-                  "Send"
-                )}
-              </button>
+
+              {isLoading ? (
+                <div className="animate-spin text-indigo-500 px-4 py-2">
+                  <Loader />
+                </div>
+              ) : (
+                <button
+                  onClick={handleSendMessage}
+                  className="bg-gradient-to-r from-blue-600 to-blue-700 text-white px-6 py-3 rounded-xl hover:from-blue-700 hover:to-blue-800 transition-all transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-lg font-medium"
+                  disabled={isLoading || !message.trim()}
+                >
+                  {isLoading ? (
+                    <div className="flex items-center gap-2">
+                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                      <span className="text-xs">Sending...</span>
+                    </div>
+                  ) : (
+                    "Send"
+                  )}
+                </button>
+              )}
             </div>
           </div>
         </div>
