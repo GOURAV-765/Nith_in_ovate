@@ -22,6 +22,7 @@ export const useBackendStore = create((set, get) => ({
 
    addProfileVisitor: async () => {
       try {
+         console.log("++++++++++++++++++",BASE_URL);
          const response = await axios.put(`${BASE_URL}/visitor/addvisitor`, {
             userId,
          });
