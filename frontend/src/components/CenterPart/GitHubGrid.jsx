@@ -1,4 +1,5 @@
 import React,{useRef,useEffect} from "react";
+import "./GitHubGrid.css";
 
 const GitHubGrid = ({ Contri }) => {
   const shades = [
@@ -34,7 +35,7 @@ const GitHubGrid = ({ Contri }) => {
   };
 
   return (
-    <div ref={containerRef} className="flex space-x-1 py-2 rounded-md overflow-y-hidden min-h-full overflow-x-auto">
+    <div ref={containerRef} className="github-grid-container flex space-x-1 py-2 rounded-md overflow-y-hidden min-h-full overflow-x-auto">
       {Contri.map((week, i) => (
         <div key={i} className="flex relative flex-col  space-y-1">
           {week.contributionDays.map((day, j) => (
