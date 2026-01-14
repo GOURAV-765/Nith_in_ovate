@@ -48,6 +48,7 @@ export const useLeetcodeStore = create((set, get) => ({
   userProfile: DUMMY_LEETCODE_DATA.userProfile,
   fetchSubmissionDetails: async (username = "Nithin0620") => {
     try {
+      
       const response = await axios.get(`${BASE_URL}/leetcode/${username}`);
       set({ leetcodeCalender: response.data.user.matchedUser.submissionCalendar });
       set({ submissions: response.data.user.matchedUser.submitStats.acSubmissionNum });

@@ -12,6 +12,7 @@ const DUMMY_GITHUB_DATA = {
    Followings: 4,
    datesJoined: "august 3, 2024",
    repos: [
+      
       { id: 1, name: "Nith_in_ovate", description: "Innovative portfolio project", url: "https://github.com/Nithin0620/Nith_in_ovate", stars: 12, language: "JavaScript" },
       { id: 2, name: "AI-Chat-Bot", description: "AI powered chat application", url: "https://github.com/Nithin0620/AI-Chat-Bot", stars: 8, language: "Python" },
       { id: 3, name: "React-Components", description: "Reusable React components library", url: "https://github.com/Nithin0620/React-Components", stars: 15, language: "JavaScript" },
