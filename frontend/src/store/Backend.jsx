@@ -3,7 +3,8 @@ import axios from "axios";
 
 const BASE_URL = process.env.NODE_ENV === 'development'
    ? "http://localhost:4000/api"
-   : "/api";
+   : process.env.REACT_APP_BASE_URL;
+   
 const userId = localStorage.getItem("userId") || null;
 
 // Dummy data for instant rendering

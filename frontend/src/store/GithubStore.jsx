@@ -1,6 +1,10 @@
 import {create} from "zustand"
 import axios from "axios"
 
+const BASE_URL = process.env.NODE_ENV === 'development'
+   ? "http://localhost:4000/api"
+   : process.env.REACT_APP_BASE_URL;
+
 // Dummy data for faster initial load
 const DUMMY_GITHUB_DATA = {
    NoofRepos: 45,

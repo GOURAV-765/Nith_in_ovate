@@ -27,7 +27,7 @@ app.use(
 );
 
 
-app.use(express.static(path.join(__dirname, '../frontend/build')));
+// app.use(express.static(path.join(__dirname, '../frontend/build')));
 
 app.use('/api', leetcodeRoutes);
 app.use("/api/ai",AichatRoutes)

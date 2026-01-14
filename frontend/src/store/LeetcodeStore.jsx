@@ -3,7 +3,7 @@ import axios from "axios";
 
 const BASE_URL = process.env.NODE_ENV === 'development'
   ? "http://localhost:4000/api"
-  : "/api";
+  : process.env.REACT_APP_BASE_URL;
 
 // Dummy LeetCode data for instant page load
 const DUMMY_LEETCODE_DATA = {
@@ -30,10 +30,10 @@ export const useLeetcodeStore = create((set, get) => ({
   fetchSubmissionDetails: async (username = "Nithin0620") => {
     try {
       const response = await axios.get(`${BASE_URL}/leetcode/${username}`);
-      set({leetcodeCalender:response.data.user.matchedUser.submissionCalendar});
-      set({submissions:response.data.user.matchedUser.submitStats.totalSubmissionNum});
-      set({ranking:response.data.user.matchedUser.profile.ranking});
-      set({recentSubmission:response.data.user.recentSubmissionList});
+      set({ leetcodeCalender: response.data.user.matchedUser.submissionCalendar });
+      set({ submissions: response.data.user.matchedUser.submitStats.totalSubmissionNum });
+      set({ ranking: response.data.user.matchedUser.profile.ranking });
+      set({ recentSubmission: response.data.user.recentSubmissionList });
     } catch (e) {
       console.log("Using dummy LeetCode data - API error");
     }
