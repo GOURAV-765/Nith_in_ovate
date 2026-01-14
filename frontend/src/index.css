@@ -29,7 +29,7 @@
 
 /* Orb colors */
 .orb-1 {
-  background: radial-gradient(circle, rgba(255, 80, 150, 0.7), transparent 65%);
+  background: radial-gradient(circle, rgba(255, 176, 207, 0.7), transparent 65%);
   top: -150px;
   left: -200px;
   animation: float1 8s ease-in-out infinite;
@@ -50,7 +50,7 @@
 }
 
 .orb-4 {
-  background: radial-gradient(circle, rgba(190, 120, 255, 0.65), transparent 65%);
+  background: radial-gradient(circle, rgba(133, 19, 241, 0.65), transparent 65%);
   bottom: -250px;
   left: 15%;
   animation: float4 12s ease-in-out infinite;

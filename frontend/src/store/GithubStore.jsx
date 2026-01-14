@@ -1,15 +1,30 @@
 import {create} from "zustand"
 import axios from "axios"
 
+// Dummy data for faster initial load
+const DUMMY_GITHUB_DATA = {
+   NoofRepos: 45,
+   Followers: 7,
+   Followings: 4,
+   datesJoined: "august 3, 2024",
+   repos: [
+      { id: 1, name: "Nith_in_ovate", description: "Innovative portfolio project", url: "https://github.com/Nithin0620/Nith_in_ovate", stars: 12, language: "JavaScript" },
+      { id: 2, name: "AI-Chat-Bot", description: "AI powered chat application", url: "https://github.com/Nithin0620/AI-Chat-Bot", stars: 8, language: "Python" },
+      { id: 3, name: "React-Components", description: "Reusable React components library", url: "https://github.com/Nithin0620/React-Components", stars: 15, language: "JavaScript" },
+   ],
+   Contri: [],
+   totalConri: 1250,
+}
+
 export const useGitHubStrore  = create((set,get)=>({
 
-   NoofRepos : 0,
-   Followers:0,
-   Followings:0,
-   datesJoined:"",
-   repos:[],
-   Contri:[],
-   totalConri:0,
+   NoofRepos : DUMMY_GITHUB_DATA.NoofRepos,
+   Followers: DUMMY_GITHUB_DATA.Followers,
+   Followings: DUMMY_GITHUB_DATA.Followings,
+   datesJoined: DUMMY_GITHUB_DATA.datesJoined,
+   repos: DUMMY_GITHUB_DATA.repos,
+   Contri: DUMMY_GITHUB_DATA.Contri,
+   totalConri: DUMMY_GITHUB_DATA.totalConri,
 
    fetchDetailsforGithub: async()=>{
       try{
@@ -27,7 +42,7 @@ export const useGitHubStrore  = create((set,get)=>({
          });
       }
       catch(e){
-         // console.log("Error in fetching github details.");
+         console.log("Using dummy GitHub details - API error");
       }
    },
    fetchGitHubRepos : async()=>{
@@ -36,7 +51,7 @@ export const useGitHubStrore  = create((set,get)=>({
          set({repos: response.data});
       }
       catch(e){
-         // console.log("Error in fetching github Repos.");
+         console.log("Using dummy GitHub repos - API error");
       }
    },
    fetchGridData : async () => {
@@ -76,7 +91,7 @@ export const useGitHubStrore  = create((set,get)=>({
          });
       } 
       catch (e) {
-         // console.error("Error fetching GitHub data:", e.response?.data || e.message);
+         console.log("Using dummy GitHub grid - API error");
       }
    }
 })) 

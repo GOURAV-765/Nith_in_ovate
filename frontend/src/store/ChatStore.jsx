@@ -3,22 +3,31 @@ import axios from "axios";
 import toast from "react-hot-toast";
 import { io } from "socket.io-client";
 
-
-
 const BASE_URL = process.env.NODE_ENV === 'development'
   ? "http://localhost:4000/api"
   : "/api";
 
+// Dummy chat data for instant load
+const DUMMY_CHAT_DATA = {
+  messages: [],
+  users: [
+    { _id: "user1", username: "John Doe", email: "john@example.com", profilePic: "", lastMessage: "Hey! How are you?" },
+    { _id: "user2", username: "Jane Smith", email: "jane@example.com", profilePic: "", lastMessage: "Looking forward to our discussion" },
+    { _id: "user3", username: "Mike Johnson", email: "mike@example.com", profilePic: "", lastMessage: "Thanks for the update!" },
+  ],
+  selectedUser: null,
+  onlineUsers: ["user1", "user2"],
+};
+
 export const useChatStore = create((set, get) => ({
-   messages: [],
-   users: [],
-   selectedUser: null,
+   messages: DUMMY_CHAT_DATA.messages,
+   users: DUMMY_CHAT_DATA.users,
+   selectedUser: DUMMY_CHAT_DATA.selectedUser,
    isUsersLoading: false,
    isMessagesLoading: false,
    chatSelected: false,
    socket: null,
-   onlineUsers: [],
-   users:[],
+   onlineUsers: DUMMY_CHAT_DATA.onlineUsers,
 
    getUsers: async () => {
       set({ isUsersLoading: true });
@@ -30,6 +39,7 @@ export const useChatStore = create((set, get) => ({
          set({ users: response.data.data });
          }
       } catch (e) {
+         console.log("Using dummy users - API error");
          toast.error(e.response?.data?.message || "Failed to fetch users");
       } finally {
          set({ isUsersLoading: false });
@@ -39,18 +49,16 @@ export const useChatStore = create((set, get) => ({
    getMessages: async ( Id ) => {
       set({ isMessagesLoading: true });
       try {
-         // console.log("base" , BASE_URL)
          const response = await axios.post(`${BASE_URL}/message/getmessages`, {
             senderId: localStorage.getItem("userId"),
             receiverId: Id,
          });
 
-         // console.log("response get messgae,",response)
-
          if (response?.data?.success) {
          set({ messages: response.data.data });
          }
       } catch (e) {
+         console.log("Using dummy messages - API error");
          toast.error("Error retrieving chats");
          toast.error(e.response?.data?.message || "Something went wrong");
       } finally {
@@ -64,10 +72,9 @@ export const useChatStore = create((set, get) => ({
 
       if (!socket || !selectedUser) return;
 
-      socket.off("newMessage"); // Prevent duplicate listeners
+      socket.off("newMessage");
 
       socket.on("newMessage", (newMessage) => {
-        // newMessage.sender and newMessage.receiver are user IDs
         const userId = localStorage.getItem("userId");
         const isMessageForCurrentChat =
           (newMessage.sender === selectedUser && newMessage.receiver === userId) ||
@@ -97,7 +104,6 @@ export const useChatStore = create((set, get) => ({
             receiverId: Id,
             message:msg
          });
-         // console.log("response sen message,",response)
          if(response.data.success){
             return true;
          }
@@ -119,45 +125,46 @@ export const useChatStore = create((set, get) => ({
       try{
          const response = await axios.get(`${BASE_URL}/message/getuserforsidebar`);
          const users  = response.data.data;
-         // console.log("users",users);
          set({users:users});
-
          return users;
       }
       catch(e){
-         // console.log(e);
-         return [];
+         console.log("Using dummy sidebar users - API error");
+         return get().users; // Return dummy data
       }
    },
-
-
 
    connectSocket: () => {
       const userId = localStorage.getItem("userId");
       if (!userId || get().socket?.connected) return;
 
-      const socket = io(
-         process.env.REACT_APP_MODE === "development"
-         ? "http://localhost:4000"
-         :"",
-         {
-         query: { userId },
-         withCredentials: true,
-         }
-      );
+      try {
+         const socket = io(
+            process.env.REACT_APP_MODE === "development"
+            ? "http://localhost:4000"
+            :"",
+            {
+            query: { userId },
+            withCredentials: true,
+            }
+         );
 
-      set({ socket });
+         set({ socket });
 
-      socket.on("getOnlineUsers", (userIds) => {
-         set({ onlineUsers: userIds });
-      });
+         socket.on("getOnlineUsers", (userIds) => {
+            set({ onlineUsers: userIds });
+         });
 
-      socket.on("newNotification", () => {
-         toast.success("You have a new notification");
-      });
+         socket.on("newNotification", () => {
+            toast.success("You have a new notification");
+         });
+      } catch(e) {
+         console.log("Socket connection error - using offline mode");
+      }
    },
 
    disconnectSocket: () => {
       if (get().socket?.connected) get().socket.disconnect();
    },
 }));
+

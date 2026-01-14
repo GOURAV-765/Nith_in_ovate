@@ -2,8 +2,6 @@ import React, { useEffect, useState } from "react";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import CenterPart from "./components/CenterPart";
-import Squares from "./ReactBits/Squares";
-import SplashCursor from "./ReactBits/SplashCursor";
 import ClickSpark from "./ReactBits/ClickSpark";
 import { useGitHubStrore } from "./store/GithubStore";
 import { useBackendStore } from "./store/Backend";
@@ -16,26 +14,49 @@ const App = () => {
   const { addProfileVisitor, getPreviosReq } = useBackendStore();
   const { fetchDetailsforGithub, fetchGitHubRepos, fetchGridData } = useGitHubStrore();
   const { connectSocket, getUsersForSideBar } = useChatStore();
+  
   const fetchDetails = async () => {
-    await fetchDetailsforGithub();
-    await fetchGitHubRepos();
-    await fetchGridData();
-    await fetchSubmissionDetails();
+    try {
+      await Promise.all([
+        fetchDetailsforGithub(),
+        fetchGitHubRepos(),
+        fetchGridData(),
+        fetchSubmissionDetails()
+      ]);
+    } catch (e) {
+      console.log("Error fetching details, using dummy data");
+    }
   }
+  
   const addDetails = async () => {
-    await addProfileVisitor();
-    await getPreviosReq();
-    await getUsersForSideBar();
-    await connectSocket();
+    try {
+      await Promise.all([
+        addProfileVisitor(),
+        getPreviosReq(),
+        getUsersForSideBar(),
+        connectSocket()
+      ]);
+    } catch (e) {
+      console.log("Error adding details, using dummy data");
+    }
   }
+  
   useEffect(() => {
+    // Fetch data in background without blocking UI
     fetchDetails();
     addDetails();
   }, [])
+  
   const [loading, setLoading] = useState(true);
-  setTimeout(() => {
-    setLoading(false);
-  }, 5000);
+  
+  // Faster initial load - show content after 1.5 seconds
+  // Users see dummy data immediately and real data updates when available
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setLoading(false);
+    }, 1500);
+    return () => clearTimeout(timer);
+  }, []);
 
   if (loading) {
     return (
@@ -81,15 +102,7 @@ const App = () => {
         extraScale={1.5}
         easing="ease-in-out"
       >
-        {/* <SplashCursor/>
-
-        <Squares
-          speed={0.65}
-          squareSize={40}
-          direction="diagonal"
-          borderColor="#91e4ff"
-          hoverFillColor="#222"
-        /> */}
+       
 
         <div className="overflow-x-hidden">
           {/* <ProgressBar/> */}

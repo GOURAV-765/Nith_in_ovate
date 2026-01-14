@@ -23,9 +23,9 @@ function getReceiverSocketId (userId){
 
 const userSocketMap = {};
 
-console.log("New")
 io.on("connection", (socket) => {
    console.log("A user connected", socket.id);
+   console.log("New")
 
    const userId = socket.handshake.query.userId;
    if (userId) userSocketMap[userId] = socket.id;

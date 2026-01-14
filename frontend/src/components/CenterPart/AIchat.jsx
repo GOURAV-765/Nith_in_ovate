@@ -6,7 +6,7 @@ import { LuMaximize2 } from "react-icons/lu";
 import {Loader} from "lucide-react"
 const AIchat = ({ showChat, setShowChat }) => {
   const [small, setSmall] = useState(true);
-  const { askAI, AiMessages, getPreviosReq } = useBackendStore();
+  const { askAI, AiMessages, getPreviosReq, isResponseComing } = useBackendStore();
   const [msg, setMsg] = useState("");
   const [loading, setLoading] = useState(false);
   const lastMsg = useRef();
@@ -28,6 +28,24 @@ const AIchat = ({ showChat, setShowChat }) => {
       lastMsg.current.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   };
+
+  const handleQuickQuestion = async (question) => {
+    setMsg(question);
+    setLoading(true);
+    await askAI({ msg: question });
+    await getPreviosReq();
+    setMsg("");
+    setLoading(false);
+    if (lastMsg.current) {
+      lastMsg.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  const quickQuestions = [
+    "What projects has Nithin worked on?",
+    "What is Nithin's tech stack?",
+    "Is Nithin open to internships?"
+  ];
 
   const renderMessages = (AiMessages || []).map((message, index) => {
     if (message.sender === "User") {
@@ -97,11 +115,41 @@ const AIchat = ({ showChat, setShowChat }) => {
         <div className="rounded-full w-3 h-3 bg-blue-300 animate-pulse"></div>
       </div>
 
-      <div className="flex-1 overflow-y-auto bg-black/20 p-4 space-y-3">
+      <div className="flex-1 overflow-y-auto bg-black/20 p-4 space-y-3 relative">
+        {/* Custom Server Startup Notification */}
+        {!isResponseComing && (
+          <div className="fixed inset-0 flex items-center justify-center z-50 pointer-events-none">
+            <div className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white px-6 py-3 rounded-lg shadow-lg font-semibold text-center animate-pulse">
+              Starting up the server, this may take a moment...
+            </div>
+          </div>
+        )}
+
         {!AiMessages || AiMessages.length === 0 ? (
-          <p className="text-white font-bold z-50 text-sm italic text-center">
-            No messages yet
-          </p>
+          <div className="h-full w-full flex flex-col items-center justify-center space-y-6">
+            <div className="text-center space-y-4">
+              <p className="text-white font-semibold text-lg">
+                Curious about Nithin?
+              </p>
+              <p className="text-gray-300 text-sm max-w-xs">
+                Ask me about his projects, tech stack, internships, or what he's currently building.
+              </p>
+            </div>
+            
+            <div className="flex flex-col gap-3 w-full px-4">
+              {quickQuestions.map((question, index) => (
+                <button
+                  key={index}
+                  onClick={() => handleQuickQuestion(question)}
+                  disabled={loading}
+                  className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 disabled:from-gray-600 disabled:to-gray-600 text-white px-4 py-3 rounded-lg transition text-sm font-medium text-left"
+                >
+                  <span className="text-gray-300">e.g. </span>
+                  {question}
+                </button>
+              ))}
+            </div>
+          </div>
         ) : (
           <>
             {renderMessages}

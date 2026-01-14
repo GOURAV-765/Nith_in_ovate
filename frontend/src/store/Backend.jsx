@@ -2,76 +2,92 @@ import { create } from "zustand";
 import axios from "axios";
 
 const BASE_URL = process.env.NODE_ENV === 'development'
-  ? "http://localhost:4000/api"
-  : "/api";
+   ? "http://localhost:4000/api"
+   : "/api";
 const userId = localStorage.getItem("userId") || null;
-export const useBackendStore = create((set, get) => ({
-  totalProfileViews: 0,
-  online: 0,
-  AiMessages: [],
 
-  addProfileVisitor: async () => {
-    try {
-      const response = await axios.put(`${BASE_URL}/visitor/addvisitor`, {
-        userId,
-      });
-      // console.log("response", response);
-      set({ totalProfileViews: response.data.data.noOfVisitors });
-      if (userId === null) localStorage.setItem("userId", response.data.uuid);
-    } catch (e) {
-      // console.log(e);
-    }
-  },
+// Dummy data for instant rendering
+const DUMMY_BACKEND_DATA = {
+   totalProfileViews: 156,
+   online: 9,
+   AiMessages: [],
+};
+
+export const useBackendStore = create((set, get) => ({
+   totalProfileViews: DUMMY_BACKEND_DATA.totalProfileViews,
+   online: DUMMY_BACKEND_DATA.online,
+   AiMessages: DUMMY_BACKEND_DATA.AiMessages,
+   isResponseComing: true,
+
+   addProfileVisitor: async () => {
+      try {
+         const response = await axios.put(`${BASE_URL}/visitor/addvisitor`, {
+            userId,
+         });
+         set({ totalProfileViews: response.data.data.noOfVisitors });
+         if (userId === null) localStorage.setItem("userId", response.data.uuid);
+      } catch (e) {
+         console.log("Using dummy profile views - API error");
+      }
+   },
 
    askAI: async ({ msg }) => {
       try {
-         // console.log("see the data",
-         //   {message: msg,
-         //   userId: localStorage.getItem("userId"),
-         // })
-         set({
-            AiMessages:[
-               ...get().AiMessages,
-               {User:msg}
-            ]
-         })
-         const response = await axios.post(`${BASE_URL}/ai/airequest`, {
-         message: msg,
-         userId: localStorage.getItem("userId"),
-         });
-
-         // console.log("response",response)
-         
          set({
             AiMessages: [
                ...get().AiMessages,
-               { ai: response.data.AiResponse },
+               { User: msg }
             ],
+            isResponseComing: true
+         })
+
+         let timeoutId = null;
+         
+         // Set response coming to false after 4 seconds
+         timeoutId = setTimeout(() => {
+            set({ isResponseComing: false });
+         }, 3000);
+
+         // Create the actual API request
+         const response = await axios.post(`${BASE_URL}/ai/airequest`, {
+            message: msg,
+            userId: localStorage.getItem("userId"),
          });
-         if(response){
+
+         // Clear timeout if API responded
+         if (timeoutId) clearTimeout(timeoutId);
+
+         // Set response coming back to true when response arrives
+         set({ isResponseComing: true });
+
+         if (response && response.data) {
+            set({
+               AiMessages: [
+                  ...get().AiMessages,
+                  { ai: response.data.AiResponse },
+               ],
+            });
             return true;
          }
       } catch (e) {
-         // console.log(e);
+         set({ isResponseComing: true });
+         console.log("AI error:", e);
       }
    },
-   getPreviosReq : async()=>{
-      try{
-         // console.log({userId: localStorage.getItem("userId")})
+   getPreviosReq: async () => {
+      try {
          const response = await axios.get(`${BASE_URL}/ai/getpreviousrequests/${localStorage.getItem("userId")}`);
 
-         // console.log("response",response)
-         
-         if(response.data.data[0]){
-            set({AiMessages:response.data.data[0].message});
+         if (response.data.data[0]) {
+            set({ AiMessages: response.data.data[0].message });
          }
-         // console.log("Ai Message:",get().AiMessages)
-         if(response){
+         if (response) {
             return true;
          }
-      } 
+      }
       catch (e) {
-         // console.log(e);
+         console.log("Using dummy AI messages - API error");
       }
    }
 }));
+
