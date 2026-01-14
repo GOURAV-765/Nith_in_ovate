@@ -6,32 +6,32 @@ import Squares from "./ReactBits/Squares";
 import SplashCursor from "./ReactBits/SplashCursor";
 import ClickSpark from "./ReactBits/ClickSpark";
 import { useGitHubStrore } from "./store/GithubStore";
-import { useBackendStore } from "./store/Backend"; 
+import { useBackendStore } from "./store/Backend";
 import { useLeetcodeStore } from "./store/LeetcodeStore";
 import { useChatStore } from "./store/ChatStore";
 // import ProgressBar from "./components/ProgressBar"
 
 const App = () => {
-  const {fetchSubmissionDetails} = useLeetcodeStore();
-  const {addProfileVisitor,getPreviosReq} = useBackendStore();
-  const {fetchDetailsforGithub,fetchGitHubRepos,fetchGridData} = useGitHubStrore();
-  const {connectSocket,getUsersForSideBar} = useChatStore();
-  const fetchDetails = async()=>{
+  const { fetchSubmissionDetails } = useLeetcodeStore();
+  const { addProfileVisitor, getPreviosReq } = useBackendStore();
+  const { fetchDetailsforGithub, fetchGitHubRepos, fetchGridData } = useGitHubStrore();
+  const { connectSocket, getUsersForSideBar } = useChatStore();
+  const fetchDetails = async () => {
     await fetchDetailsforGithub();
     await fetchGitHubRepos();
     await fetchGridData();
     await fetchSubmissionDetails();
   }
-  const addDetails = async()=>{
+  const addDetails = async () => {
     await addProfileVisitor();
     await getPreviosReq();
     await getUsersForSideBar();
     await connectSocket();
   }
-  useEffect(()=>{
+  useEffect(() => {
     fetchDetails();
     addDetails();
-  },[])
+  }, [])
   const [loading, setLoading] = useState(true);
   setTimeout(() => {
     setLoading(false);
@@ -62,7 +62,16 @@ const App = () => {
     );
   }
   return (
-    <div className="min-h-screen overflow-x-hidden page-fade transition-all duration-500s ease-in-out flex justify-center bg-black">
+    <div className="min-h-screen overflow-x-hidden page-fade transition-all duration-500s ease-in-out flex justify-center bg-black relative">
+      {/* Animated glowing background circle */}
+      <div class="glow-container">
+        <span class="glow orb-1"></span>
+        <span class="glow orb-2"></span>
+        <span class="glow orb-3"></span>
+        <span class="glow orb-4"></span>
+      </div>
+
+
       <ClickSpark
         sparkColor="#f2d2fc"
         sparkSize={20}
@@ -72,7 +81,7 @@ const App = () => {
         extraScale={1.5}
         easing="ease-in-out"
       >
-        <SplashCursor/>
+        {/* <SplashCursor/>
 
         <Squares
           speed={0.65}
@@ -80,7 +89,7 @@ const App = () => {
           direction="diagonal"
           borderColor="#91e4ff"
           hoverFillColor="#222"
-        />
+        /> */}
 
         <div className="overflow-x-hidden">
           {/* <ProgressBar/> */}
@@ -88,7 +97,7 @@ const App = () => {
           <Navbar />
 
           <div className="overflow-y-scroll overflow-x-hidden w-full h-full scroll-content">
-          <CenterPart />
+            <CenterPart />
           </div>
 
           <Footer />

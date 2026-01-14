@@ -6,6 +6,101 @@
 
 @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
 
+
+
+/* write your css here */
+.glow-container {
+  position: fixed;
+  inset: 0;
+  z-index: -50;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glow {
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  border-radius: 55% 45% 60% 40%;
+  filter: blur(90px);
+  opacity: 0.95;
+  will-change: transform;
+}
+
+/* Orb colors */
+.orb-1 {
+  background: radial-gradient(circle, rgba(255, 80, 150, 0.7), transparent 65%);
+  top: -150px;
+  left: -200px;
+  animation: float1 8s ease-in-out infinite;
+}
+
+.orb-2 {
+  background: radial-gradient(circle, rgba(80, 160, 255, 0.7), transparent 65%);
+  top: 50%;
+  right: -300px;
+  animation: float2 14s ease-in-out infinite;
+}
+
+.orb-3 {
+  background: radial-gradient(circle, rgba(120, 255, 180, 0.65), transparent 65%);
+  top: -100px;
+  right: 10%;
+  animation: float3 7s ease-in-out infinite;
+}
+
+.orb-4 {
+  background: radial-gradient(circle, rgba(190, 120, 255, 0.65), transparent 65%);
+  bottom: -250px;
+  left: 15%;
+  animation: float4 12s ease-in-out infinite;
+}
+
+/* Motion paths (ONLY transform & opacity) */
+@keyframes float1 {
+  0%   { transform: translate(0,0) scale(1); }
+  25%  { transform: translate(200px, -180px) scale(1.05); }
+  50%  { transform: translate(-150px, 200px) scale(1); }
+  75%  { transform: translate(180px, 150px) scale(1.04); }
+  100% { transform: translate(0,0) scale(1); }
+}
+
+@keyframes float2 {
+  0%   { transform: translate(0,0) scale(1); }
+  25%  { transform: translate(-200px, -200px) scale(1.06); }
+  50%  { transform: translate(150px, 200px) scale(1.02); }
+  75%  { transform: translate(-180px, -150px) scale(1.05); }
+  100% { transform: translate(0,0) scale(1); }
+}
+
+@keyframes float3 {
+  0%   { transform: translate(0,0) scale(1); }
+  25%  { transform: translate(180px, 200px) scale(1.05); }
+  50%  { transform: translate(-200px, -180px) scale(1); }
+  75%  { transform: translate(150px, -200px) scale(1.04); }
+  100% { transform: translate(0,0) scale(1); }
+}
+
+@keyframes float4 {
+  0%   { transform: translate(0,0) scale(1); }
+  25%  { transform: translate(-180px, 180px) scale(1.06); }
+  50%  { transform: translate(200px, -150px) scale(1.02); }
+  75%  { transform: translate(-150px, -200px) scale(1.05); }
+  100% { transform: translate(0,0) scale(1); }
+}
+
+/* Accessibility & performance */
+@media (prefers-reduced-motion: reduce) {
+  .glow {
+    animation: none;
+  }
+}
+
+
+
+
+
+
 ::selection {
   background-color: #4ffde6dc; 
   color: #000;
@@ -63,40 +158,40 @@
 
 /* Scrollbar width */
 ::-webkit-scrollbar {
-    width: 12px;
+    width: 4px;
 }
 
 /* Scrollbar track */
 ::-webkit-scrollbar-track {
     background: #1e293b;
-    border-radius: 8px;
+    border-radius: 1px;
 }
 
 /* Scrollbar thumb with cyan gradient and top sparkle effect */
 ::-webkit-scrollbar-thumb {
+    width: 5px;
+    max-width: 5px;
     border-radius: 8px;
-    border: 2px solid #1e293b;
+    /* border: solid #1e293b; */
     background: linear-gradient(to bottom,
         rgba(255,255,255,0.8) 0%, /* sparkle at top */
-        #06b6d4 20%,
-        #0ea5e9 50%,
-        #3b82f6 80%,
+        
         rgba(6,182,212,0.3) 100%);
     background-size: 200% 200%;
     animation: shimmer 3s ease-in-out infinite;
-    box-shadow: 0 0 6px rgba(6,182,212,0.4);
+    /* box-shadow: 0 0 6px rgba(6,182,212,0.4); */
 }
 
 /* Hover effect on thumb */
 ::-webkit-scrollbar-thumb:hover {
+    width: 5px;
+    max-width: 5px;
     background: linear-gradient(to bottom,
         rgba(255,255,255,1) 0%, /* brighter sparkle */
-        #0ea5e9 20%,
-        #3b82f6 50%,
-        #06b6d4 80%,
+       
         rgba(6,182,212,0.4) 100%);
     animation: shimmer 1.5s ease-in-out infinite;
-    box-shadow: 0 0 10px rgba(6,182,212,0.6);
+    /* box-shadow: 0 0 10px rgba(6,182,212,0.6); */
 }
 
 @keyframes planeTilt {

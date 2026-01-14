@@ -8,7 +8,7 @@ const StatsCard = ({ username, rank, totalSubmissionNum }) => {
   const medium = totalSubmissionNum.find((d) => d.difficulty === "Medium");
   const hard = totalSubmissionNum.find((d) => d.difficulty === "Hard");
 
-  const totalSolved = all.count;
+  const totalSolved = all.count || 10;
   const totalProblems = easy.count + medium.count + hard.count;
 
   return (
