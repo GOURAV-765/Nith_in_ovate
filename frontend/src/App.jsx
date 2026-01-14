@@ -51,9 +51,11 @@ const App = () => {
   
   // Faster initial load - show content after 1.5 seconds
   // Users see dummy data immediately and real data updates when available
+
   useEffect(() => {
     const timer = setTimeout(() => {
       setLoading(false);
+      // console.log("++++++++++++++++++++++++++++++", process.env.REACT_APP_BASE_URL);
     }, 1500);
     return () => clearTimeout(timer);
   }, []);

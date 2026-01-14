@@ -2,8 +2,8 @@ import { create } from "zustand";
 import axios from "axios";
 
 const BASE_URL = process.env.NODE_ENV === 'development'
-  ? "http://localhost:4000/api"
-  : process.env.REACT_APP_BASE_URL;
+   ? "http://localhost:4000/api"
+   :"https://nith-in-ovate.onrender.com/api";
 
 // Dummy LeetCode data for instant page load
 const DUMMY_LEETCODE_DATA = {

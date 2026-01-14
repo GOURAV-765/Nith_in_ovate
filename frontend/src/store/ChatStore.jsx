@@ -5,7 +5,7 @@ import { io } from "socket.io-client";
 
 const BASE_URL = process.env.NODE_ENV === 'development'
    ? "http://localhost:4000/api"
-   : process.env.REACT_APP_BASE_URL;
+   :"https://nith-in-ovate.onrender.com/api";
 
 // Dummy chat data for instant load
 const DUMMY_CHAT_DATA = {
