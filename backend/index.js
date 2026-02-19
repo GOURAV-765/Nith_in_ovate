@@ -10,6 +10,8 @@ const AichatRoutes = require("./routes/AichatRoutes.js")
 const MessageRouter = require("./routes/MessageRouter.js")
 const VisitorRoutes = require("./routes/VisitorRoutes.js")
 const leetcodeRoutes = require('./routes/LeetcodeRoute.js');
+const NithinChatRoutes = require("./routes/NithinChatRoutes.js");
+const ContactRoutes = require("./routes/ContactRoutes.js");
 const path = require("path")
 
 require("dotenv").config();
@@ -35,6 +37,8 @@ app.use('/api', leetcodeRoutes);
 app.use("/api/ai",AichatRoutes)
 app.use("/api/message",MessageRouter)
 app.use("/api/visitor",VisitorRoutes)
+app.use("/api/nithin-chat", NithinChatRoutes);
+app.use("/api/contact", ContactRoutes);
 
 
 // app.use(express.static(path.join(__dirname, '../frontend/dist')));

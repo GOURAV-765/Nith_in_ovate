@@ -1,39 +1,71 @@
 import React, { useState } from "react";
-import { FaPaperPlane } from "react-icons/fa6";
+import axios from "axios";
+import toast from "react-hot-toast";
+import { Loader } from "lucide-react";
 import { FaLinkedin } from "react-icons/fa";
 import { VscGithubInverted } from "react-icons/vsc";
-import { SiLeetcode } from "react-icons/si";
-import emailjs from "emailjs-com";
+
+const BASE_URL = process.env.NODE_ENV === 'development'
+   ? "http://localhost:4000/api"
+   : "https://nith-in-ovate.onrender.com/api";
 
 const Contact = () => {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
-  const [status, setStatus] = useState("form"); 
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    subject: "",
+    message: "",
+  });
+  const [isLoading, setIsLoading] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus("loading");
 
-    emailjs
-    .send(
-      "service_5hp0ead",
-      "template_f4t9pj6",
-      { name, email, message },
-      "LOPPlYGJu3PC56i9V"
-    )
-    .then(() => {
-      setStatus("done");
-      setName("");
-      setEmail("");
-      setMessage("");
-    })
-    .catch((err) => {
-      // console.error(err);
-      setStatus("form");
-    });
+    // Validation
+    if (!formData.name.trim()) {
+      toast.error("Please enter your name");
+      return;
+    }
+    if (!formData.email.trim() || !/\S+@\S+\.\S+/.test(formData.email)) {
+      toast.error("Please enter a valid email");
+      return;
+    }
+    if (!formData.subject.trim()) {
+      toast.error("Please enter a subject");
+      return;
+    }
+    if (!formData.message.trim()) {
+      toast.error("Please enter your message");
+      return;
+    }
 
-    
+    setIsLoading(true);
+    try {
+      const response = await axios.post(`${BASE_URL}/contact/send`, formData);
+
+      if (response.data.success) {
+        toast.success("Message sent successfully! Check your email for confirmation.");
+        setFormData({
+          name: "",
+          email: "",
+          subject: "",
+          message: "",
+        });
+      }
+    } catch (error) {
+      console.log("Error sending message:", error);
+      toast.error(error.response?.data?.message || "Failed to send message. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   return (
@@ -67,9 +99,7 @@ const Contact = () => {
               <span className="flex items-center gap-2 hover:text-yellow-200">
                 <VscGithubInverted /> GitHub
               </span>
-              <span className="flex items-center gap-2 hover:text-yellow-200">
-                <SiLeetcode /> LeetCode
-              </span>
+
             </div>
           </p>
           <img
@@ -79,89 +109,94 @@ const Contact = () => {
           />
         </div>
 
-        {/* Chat Section */}
+        {/* Form Section */}
         <div className="bg-black/20 rounded-2xl w-full h-full shadow-lg p-6 border border-white/10 flex flex-col justify-center">
-          {status === "form" && (
-            <form onSubmit={handleSubmit} className="space-y-4">
-              <h1 className="text-white text-center shadow-sm rounded-xl py-1 shadow-yellow-50 font-semibold text-2xl mb-2">
-                Send a message
-              </h1>
-              <div>
-                <label className="block text-sm text-gray-300 mb-1">
-                  Email Address
-                </label>
-                <input
-                  value={email}
-                  type="email"
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="emailaddress@gmail.com"
-                  required
-                  className="w-full px-4 py-2 rounded-lg bg-black/30 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-indigo-400"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm text-gray-300 mb-1">
-                  Your Good Name
-                </label>
-                <input
-                  value={name}
-                  type="text"
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="John Doe"
-                  required
-                  className="w-full px-4 py-2 rounded-lg bg-black/30 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-indigo-400"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm text-gray-300 mb-1">
-                  Message
-                </label>
-                <textarea
-                  value={message}
-                  rows="4"
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Type your message here..."
-                  required
-                  className="w-full px-4 py-2 rounded-lg bg-black/30 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-indigo-400"
-                ></textarea>
-              </div>
-
-              <button
-                type="submit"
-                className="w-full flex justify-center gap-3 items-center py-3 group bg-cyan-500 hover:bg-cyan-600 transition text-white rounded-lg shadow-md"
-              >
-                Send Message{" "}
-                <FaPaperPlane className="group-hover:translate-x-3 group-hover:scale-125 group-hover:-translate-y-3 transition-all duration-500" />
-              </button>
-            </form>
-          )}
-
-          {status === "loading" && (
-            <div className="flex justify-center items-center h-full">
-              <p className="text-gray-200 animate-pulse">
-                Sending your message...
-              </p>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <h1 className="text-white text-center shadow-sm rounded-xl py-1 shadow-yellow-50 font-semibold text-2xl mb-2">
+              Send a message
+            </h1>
+            <div>
+              <label className="block text-sm text-gray-300 mb-1">
+                Your Name
+              </label>
+              <input
+                value={formData.name}
+                type="text"
+                name="name"
+                onChange={handleChange}
+                placeholder="John Doe"
+                required
+                disabled={isLoading}
+                className="w-full px-4 py-2 rounded-lg bg-black/30 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-indigo-400 disabled:opacity-50"
+              />
             </div>
-          )}
 
-          {status === "done" && (
-            <div className="flex flex-col items-center text-center space-y-4">
-              <div className="bg-cyan-500/20 border border-cyan-400 text-cyan-200 px-4 py-3 rounded-xl shadow-md max-w-xs">
-                <p>✅ Thanks for your response!</p>
-              </div>
-              <div className="bg-yellow-500/20 border border-yellow-400 text-yellow-200 px-4 py-3 rounded-xl shadow-md max-w-xs self-end">
-                <p>Nithin will reply to you shortly 😊</p>
-              </div>
-              <button
-                onClick={() => setStatus("form")}
-                className="mt-4 text-sm text-gray-300 hover:text-white underline"
-              >
-                Send another message
-              </button>
+            <div>
+              <label className="block text-sm text-gray-300 mb-1">
+                Email Address
+              </label>
+              <input
+                value={formData.email}
+                type="email"
+                name="email"
+                onChange={handleChange}
+                placeholder="your@email.com"
+                required
+                disabled={isLoading}
+                className="w-full px-4 py-2 rounded-lg bg-black/30 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-indigo-400 disabled:opacity-50"
+              />
             </div>
-          )}
+
+            <div>
+              <label className="block text-sm text-gray-300 mb-1">
+                Subject
+              </label>
+              <input
+                value={formData.subject}
+                type="text"
+                name="subject"
+                onChange={handleChange}
+                placeholder="Project Collaboration"
+                required
+                disabled={isLoading}
+                className="w-full px-4 py-2 rounded-lg bg-black/30 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-indigo-400 disabled:opacity-50"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm text-gray-300 mb-1">
+                Message
+              </label>
+              <textarea
+                value={formData.message}
+                name="message"
+                rows="4"
+                onChange={handleChange}
+                placeholder="Type your message here..."
+                required
+                disabled={isLoading}
+                className="w-full px-4 py-2 rounded-lg bg-black/30 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-indigo-400 disabled:opacity-50"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              disabled={isLoading}
+              className="w-full flex justify-center gap-3 items-center py-3 group bg-cyan-500 hover:bg-cyan-600 disabled:bg-gray-600 transition text-white rounded-lg shadow-md disabled:cursor-not-allowed"
+            >
+              {isLoading ? (
+                <>
+                  <Loader size={18} className="animate-spin" />
+                  <span>Sending...</span>
+                </>
+              ) : (
+                <>
+                  <span>Send Message</span>
+                  <span>📧</span>
+                </>
+              )}
+            </button>
+          </form>
         </div>
       </div>
     </div>
