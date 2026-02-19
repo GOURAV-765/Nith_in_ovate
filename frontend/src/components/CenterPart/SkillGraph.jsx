@@ -156,7 +156,7 @@ const initialEdges = [
 ];
 
 export default function SkillGraph() {
-  const [nodes, setNodes, onNodesChange] = useNodesState(initialNodes);
+  const [nodes, , onNodesChange] = useNodesState(initialNodes);
   const [edges, setEdges, onEdgesChange] = useEdgesState(initialEdges);
 
   const onNodeMouseEnter = useCallback(

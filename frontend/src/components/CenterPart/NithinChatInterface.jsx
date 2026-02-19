@@ -6,8 +6,6 @@ import { LuMaximize2 } from "react-icons/lu";
 import { Loader } from "lucide-react";
 import { io } from "socket.io-client";
 
-const NITHIN_ID = "fadbe442-b453-4baa-ba28-3d442708adcd";
-
 const NithinChatInterface = ({ setShowMessage }) => {
   const [isSmall, setIsSmall] = useState(true);
   const [message, setMessage] = useState("");

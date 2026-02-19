@@ -42,6 +42,7 @@ const Experience = () => {
           <div className="flex-shrink-0">
             <img 
               src="./images/hackathon.jpeg"
+              alt="Hackathon experience"
               className="w-24 h-24 md:w-32 md:h-32 rounded-full object-cover"
             />
           </div>

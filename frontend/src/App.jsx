@@ -15,37 +15,37 @@ const App = () => {
   const { fetchDetailsforGithub, fetchGitHubRepos, fetchGridData } = useGitHubStrore();
   const { connectSocket, getUsersForSideBar } = useChatStore();
   
-  const fetchDetails = async () => {
-    try {
-      await Promise.all([
-        fetchDetailsforGithub(),
-        fetchGitHubRepos(),
-        fetchGridData(),
-        fetchSubmissionDetails()
-      ]);
-    } catch (e) {
-      console.log("Error fetching details, using dummy data");
-    }
-  }
-  
-  const addDetails = async () => {
-    try {
-      await Promise.all([
-        addProfileVisitor(),
-        getPreviosReq(),
-        getUsersForSideBar(),
-        connectSocket()
-      ]);
-    } catch (e) {
-      console.log("Error adding details, using dummy data");
-    }
-  }
-  
   useEffect(() => {
+    const fetchDetails = async () => {
+      try {
+        await Promise.all([
+          fetchDetailsforGithub(),
+          fetchGitHubRepos(),
+          fetchGridData(),
+          fetchSubmissionDetails()
+        ]);
+      } catch (e) {
+        console.log("Error fetching details, using dummy data");
+      }
+    }
+    
+    const addDetails = async () => {
+      try {
+        await Promise.all([
+          addProfileVisitor(),
+          getPreviosReq(),
+          getUsersForSideBar(),
+          connectSocket()
+        ]);
+      } catch (e) {
+        console.log("Error adding details, using dummy data");
+      }
+    }
+    
     // Fetch data in background without blocking UI
     fetchDetails();
     addDetails();
-  }, [])
+  }, [fetchSubmissionDetails, addProfileVisitor, getPreviosReq, fetchDetailsforGithub, fetchGitHubRepos, fetchGridData, connectSocket, getUsersForSideBar])
   
   const [loading, setLoading] = useState(true);
   

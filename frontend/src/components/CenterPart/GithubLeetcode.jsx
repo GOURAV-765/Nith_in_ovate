@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React from "react";
 import GitHubGrid from "./GitHubGrid";
 import { useGitHubStrore } from "../../store/GithubStore"; 
 import { ChevronDown } from "lucide-react";
@@ -15,11 +15,13 @@ const GithubLeetcode = () => {
     totalConri,
   } = useGitHubStrore();
 
-  const [showAll, setShowAll] = useState(false);
-
   const sortedRepos = [...repos].sort(
     (a, b) => new Date(b.updated_at) - new Date(a.updated_at)
   );
+
+  // showAll state is commented out as the button now redirects to GitHub instead
+  // const [showAll, setShowAll] = useState(false);
+  const showAll = false;
 
   const displayedRepos = showAll ? sortedRepos : sortedRepos.slice(0, 5);
 

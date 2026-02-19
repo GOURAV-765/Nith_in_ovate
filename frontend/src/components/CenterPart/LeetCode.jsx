@@ -1,6 +1,5 @@
 import React from "react";
 import { useLeetcodeStore } from "../../store/LeetcodeStore";
-import CalenderLeetcode from "./StatsCard"
 import StatsCard from "./StatsCard"
 // helper to format timestamp into dd.mm.yy
 const formatDate = (timestamp) => {
