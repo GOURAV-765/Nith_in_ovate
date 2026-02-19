@@ -136,22 +136,43 @@ export const useChatStore = create((set, get) => ({
 
    connectSocket: () => {
       const userId = localStorage.getItem("userId");
-      if (!userId || get().socket?.connected) return;
+      if (!userId || get().socket?.connected) {
+         console.log("[ChatStore] Socket already connected or no userId");
+         return;
+      }
 
       try {
-         const socket = io(
-            process.env.REACT_APP_MODE === "development"
+         const socketUrl = process.env.NODE_ENV === "development"
             ? "http://localhost:4000"
-            :"",
-            {
+            : "https://nith-in-ovate.onrender.com";
+         
+         console.log("[ChatStore] Attempting to connect to:", socketUrl);
+         console.log("[ChatStore] User ID:", userId);
+         
+         const socket = io(socketUrl, {
             query: { userId },
             withCredentials: true,
-            }
-         );
+            reconnection: true,
+            reconnectionDelay: 1000,
+            reconnectionAttempts: 5,
+         });
+
+         socket.on("connect", () => {
+            console.log("[ChatStore] ✅ Socket connected with ID:", socket.id);
+         });
+
+         socket.on("connect_error", (error) => {
+            console.log("[ChatStore] ⚠️  Connection error:", error.message);
+         });
+
+         socket.on("disconnect", (reason) => {
+            console.log("[ChatStore] ❌ Socket disconnected:", reason);
+         });
 
          set({ socket });
 
          socket.on("getOnlineUsers", (userIds) => {
+            console.log("[ChatStore] Online users:", userIds);
             set({ onlineUsers: userIds });
          });
 
@@ -159,7 +180,7 @@ export const useChatStore = create((set, get) => ({
             toast.success("You have a new notification");
          });
       } catch(e) {
-         console.log("Socket connection error - using offline mode");
+         console.log("[ChatStore] ❌ Socket connection error:", e);
       }
    },
 

@@ -21,7 +21,9 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(
   cors({
-    origin: "*",
+    origin: process.env.NODE_ENV === 'production' 
+      ? "https://nithin-5pwd.onrender.com"
+      : "http://localhost:3000",
     credentials: true,
   })
 );
@@ -43,7 +45,8 @@ app.use("/api/visitor",VisitorRoutes)
 
 
 server.listen(PORT, () => {
-  // console.log("server is running on PORT:" + PORT);
+  console.log(`[Server] 🚀 Server running on PORT: ${PORT}`);
+  console.log(`[Server] 🌍 Environment: ${process.env.NODE_ENV || 'development'}`);
   dbConnect();
 });
 

@@ -36,6 +36,9 @@ const getNodeStyle = (category) => {
     editor: { ...baseStyle, background: "linear-gradient(135deg, #dc2626, #f87171)" },
     vcs: { ...baseStyle, background: "linear-gradient(135deg, #d97706, #fbbf24)" },
     deployment: { ...baseStyle, background: "linear-gradient(135deg, #059669, #6ee7b7)" },
+    devops: { ...baseStyle, background: "linear-gradient(135deg, #7c22ce, #a855f7)" },
+    ci: { ...baseStyle, background: "linear-gradient(135deg, #ec4899, #f472b6)" },
+    cloud: { ...baseStyle, background: "linear-gradient(135deg, #f59e0b, #fbbf24)" },
     testing: { ...baseStyle, background: "linear-gradient(135deg, #ea580c, #fb923c)" },
     state: { ...baseStyle, background: "linear-gradient(135deg, #0f766e, #5eead4)" },
   };
@@ -49,37 +52,54 @@ const initialNodes = [
 
   // Main branches (spread more horizontally)
   { id: "languages", data: { label: "🔤 Languages" }, position: { x: 90, y: 200 }, style: getNodeStyle("language") },
-  { id: "frontend", data: { label: "🎨 Frontend" }, position: { x: 600, y: 200 }, style: getNodeStyle("frontend") },
-  { id: "backend", data: { label: "🔧 Backend" }, position: { x: 1100, y: 200 }, style: getNodeStyle("backend") },
-  { id: "tools", data: { label: "🛠️ Tools" }, position: { x: 1600, y: 200 }, style: getNodeStyle("editor") },
+  { id: "frontend", data: { label: "🎨 Frontend" }, position: { x: 400, y: 200 }, style: getNodeStyle("frontend") },
+  { id: "backend", data: { label: "🔧 Backend" }, position: { x: 900, y: 200 }, style: getNodeStyle("backend") },
+  { id: "devops", data: { label: "⚙️ DevOps" }, position: { x: 1400, y: 200 }, style: getNodeStyle("devops") },
+  { id: "tools", data: { label: "🛠️ Tools" }, position: { x: 1800, y: 200 }, style: getNodeStyle("editor") },
 
   // Languages
   { id: "cpp", data: { label: "⚡ C++" }, position: { x: -0, y: 400 }, style: getNodeStyle("lowlevel") },
   { id: "ts", data: { label: "🔷 TypeScript" }, position: { x: -80, y: 460 }, style: getNodeStyle("web") },
   { id: "c", data: { label: "🔩 C" }, position: { x: 160, y: 400 }, style: getNodeStyle("lowlevel") },
-  { id: "js", data: { label: "🟨 JavaScript" }, position: { x: 340, y: 400 }, style: getNodeStyle("web") },
+  { id: "js", data: { label: "🟨 JavaScript" }, position: { x: 330, y: 400 }, style: getNodeStyle("web") },
   { id: "solidity", data: { label: "⛓️ Solidity" }, position: { x: 260, y: 460 }, style: getNodeStyle("blockchain") },
 
   // Frontend
-  { id: "htmlcss", data: { label: "🌐 HTML/CSS" }, position: { x: 500, y: 400 }, style: getNodeStyle("ui") },
-  { id: "react", data: { label: "⚛️ React" }, position: { x: 700, y: 400 }, style: getNodeStyle("frontend") },
-  { id: "tailwind", data: { label: "🎨 Tailwind" }, position: { x: 600, y: 600 }, style: getNodeStyle("ui") },
-  { id: "redux", data: { label: "🌀 Redux" }, position: { x: 760, y: 600 }, style: getNodeStyle("state") },
-  { id: "framer", data: { label: "🎬 Framer" }, position: { x: 920, y: 600 }, style: getNodeStyle("animation") },
+  { id: "htmlcss", data: { label: "🌐 HTML/CSS" }, position: { x: 450, y: 460 }, style: getNodeStyle("ui") },
+  { id: "react", data: { label: "⚛️ React" }, position: { x: 480, y: 400 }, style: getNodeStyle("frontend") },
+  { id: "tailwind", data: { label: "🎨 Tailwind" }, position: { x: 380, y: 600 }, style: getNodeStyle("ui") },
+  { id: "redux", data: { label: "🌀 Redux" }, position: { x: 540, y: 600 }, style: getNodeStyle("state") },
+  { id: "framer", data: { label: "🎬 Framer" }, position: { x: 700, y: 600 }, style: getNodeStyle("animation") },
 
   // Backend
-  { id: "node", data: { label: "🟢 Node.js" }, position: { x: 1000, y: 400 }, style: getNodeStyle("backend") },
-  { id: "express", data: { label: "🚀 Express" }, position: { x: 1200, y: 400 }, style: getNodeStyle("backend") },
-  { id: "mongo", data: { label: "🍃 MongoDB" }, position: { x: 1340, y: 460 }, style: getNodeStyle("database") },
-  { id: "hardhat", data: { label: "👷 Hardhat" }, position: { x: 1080, y: 600 }, style: getNodeStyle("contract") },
-  { id: "ethers", data: { label: "💠 Ethers.js" }, position: { x: 1260, y: 600 }, style: getNodeStyle("contract") },
+  { id: "node", data: { label: "🟢 Node.js" }, position: { x: 780, y: 400 }, style: getNodeStyle("backend") },
+  { id: "express", data: { label: "🚀 Express" }, position: { x: 980, y: 400 }, style: getNodeStyle("backend") },
+  { id: "next", data: { label: "▲ Next.js" }, position: { x: 630, y: 700 }, style: getNodeStyle("backend") },
+  { id: "typescript", data: { label: "🔷 TypeScript" }, position: { x: 840, y: 700 }, style: getNodeStyle("web") },
+  { id: "mongo", data: { label: "🍃 MongoDB" }, position: { x: 1100, y: 460 }, style: getNodeStyle("database") },
+  { id: "supabase", data: { label: "🟢 Supabase" }, position: { x: 650, y: 800 }, style: getNodeStyle("database") },
+  { id: "firebase", data: { label: "🔥 Firebase" }, position: { x: 820, y: 800 }, style: getNodeStyle("database") },
+  { id: "mongoatlas", data: { label: "🍃 MongoDB Atlas" }, position: { x: 1000, y: 800 }, style: getNodeStyle("database") },
+  { id: "hardhat", data: { label: "👷 Hardhat" }, position: { x: 900, y: 600 }, style: getNodeStyle("contract") },
+  { id: "ethers", data: { label: "💠 Ethers.js" }, position: { x: 1100, y: 600 }, style: getNodeStyle("contract") },
+
+  // DevOps
+  { id: "jenkins", data: { label: "🔴 Jenkins" }, position: { x: 1250, y: 400 }, style: getNodeStyle("ci") },
+  { id: "github_actions", data: { label: "⚙️ GitHub Actions" }, position: { x: 1400, y: 450 }, style: getNodeStyle("ci") },
+  { id: "docker", data: { label: "🐳 Docker" }, position: { x: 1550, y: 400 }, style: getNodeStyle("devops") },
+  { id: "kubernetes", data: { label: "☸️ Kubernetes" }, position: { x: 1320, y: 600 }, style: getNodeStyle("devops") },
+  { id: "ansible", data: { label: "🤖 Ansible" }, position: { x: 1580, y: 600 }, style: getNodeStyle("devops") },
+  { id: "terraform", data: { label: "🌍 Terraform" }, position: { x: 1640, y: 700 }, style: getNodeStyle("cloud") },
+  { id: "aws", data: { label: "☁️ AWS" }, position: { x: 1300, y: 800 }, style: getNodeStyle("cloud") },
+  { id: "linux", data: { label: "🐧 Linux/VMs" }, position: { x: 1500, y: 800 }, style: getNodeStyle("devops") },
+  { id: "gitlab", data: { label: "🦊 GitLab" }, position: { x: 1700, y: 800 }, style: getNodeStyle("vcs") },
 
   // Tools
-  { id: "vscode", data: { label: "📝 VS Code" }, position: { x: 1450, y: 400 }, style: getNodeStyle("editor") },
-  { id: "git", data: { label: "🔧 Git" }, position: { x: 1650, y: 400 }, style: getNodeStyle("vcs") },
-  { id: "github", data: { label: "🐙 GitHub" }, position: { x: 1850, y: 400 }, style: getNodeStyle("vcs") },
-  { id: "postman", data: { label: "📮 Postman" }, position: { x: 1500, y: 600 }, style: getNodeStyle("testing") },
-  { id: "render", data: { label: "☁️ Render" }, position: { x: 1700, y: 600 }, style: getNodeStyle("deployment") },
+  { id: "vscode", data: { label: "📝 VS Code" }, position: { x: 1550, y: 400 }, style: getNodeStyle("editor") },
+  { id: "git", data: { label: "🔧 Git" }, position: { x: 1750, y: 400 }, style: getNodeStyle("vcs") },
+  { id: "github", data: { label: "🐙 GitHub" }, position: { x: 1950, y: 400 }, style: getNodeStyle("vcs") },
+  { id: "postman", data: { label: "📮 Postman" }, position: { x:2000, y: 600 }, style: getNodeStyle("testing") },
+  { id: "render", data: { label: "☁️ Render" }, position: { x: 1800, y: 600 }, style: getNodeStyle("deployment") },
 ];
 
 const initialEdges = [
@@ -87,6 +107,7 @@ const initialEdges = [
   { id: "e1", source: "core", target: "languages", animated: true, style: { stroke: "#3b82f6", strokeWidth: 2 } },
   { id: "e2", source: "core", target: "frontend", animated: true, style: { stroke: "#10b981", strokeWidth: 2 } },
   { id: "e3", source: "core", target: "backend", animated: true, style: { stroke: "#8b5cf6", strokeWidth: 2 } },
+  { id: "e3a", source: "core", target: "devops", animated: true, style: { stroke: "#a855f7", strokeWidth: 2 } },
   { id: "e4", source: "core", target: "tools", animated: true, style: { stroke: "#f59e0b", strokeWidth: 2 } },
 
   // Languages
@@ -99,7 +120,6 @@ const initialEdges = [
   // Frontend
   { id: "e10", source: "frontend", target: "htmlcss", animated: true },
   { id: "e11", source: "frontend", target: "react", animated: true },
-  { id: "e12", source: "frontend", target: "next", animated: true },
   { id: "e13", source: "react", target: "tailwind", animated: true },
   { id: "e14", source: "react", target: "redux", animated: true },
   { id: "e15", source: "react", target: "framer", animated: true },
@@ -108,8 +128,24 @@ const initialEdges = [
   { id: "e16", source: "backend", target: "node", animated: true },
   { id: "e17", source: "backend", target: "express", animated: true },
   { id: "e18", source: "backend", target: "mongo", animated: true },
+  { id: "e12", source: "backend", target: "next", animated: true },
+  { id: "e12a", source: "backend", target: "typescript", animated: true },
+  { id: "e12b", source: "backend", target: "supabase", animated: true },
+  { id: "e12c", source: "backend", target: "firebase", animated: true },
+  { id: "e12d", source: "backend", target: "mongoatlas", animated: true },
   { id: "e19", source: "node", target: "hardhat", animated: true },
   { id: "e20", source: "hardhat", target: "ethers", animated: true },
+
+  // DevOps
+  { id: "e26", source: "devops", target: "jenkins", animated: true },
+  { id: "e27", source: "devops", target: "github_actions", animated: true },
+  { id: "e28", source: "devops", target: "docker", animated: true },
+  { id: "e29", source: "docker", target: "kubernetes", animated: true },
+  { id: "e30", source: "docker", target: "ansible", animated: true },
+  { id: "e31", source: "docker", target: "terraform", animated: true },
+  { id: "e32", source: "terraform", target: "aws", animated: true },
+  { id: "e33", source: "devops", target: "linux", animated: true },
+  { id: "e34", source: "devops", target: "gitlab", animated: true },
 
   // Tools
   { id: "e21", source: "tools", target: "vscode", animated: true },
