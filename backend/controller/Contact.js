@@ -31,53 +31,74 @@ exports.sendContactMessage = async (req, res) => {
 
       await contact.save();
 
-      // Send email to Nithin
-      const mailOptions = {
-         from: process.env.EMAIL_USER,
-         to: process.env.NITHIN_EMAIL || "ksnithmsu@gmail.com",
-         subject: `New Contact Form Submission: ${subject}`,
-         html: `
-            <h2>New Contact Message</h2>
-            <p><strong>From:</strong> ${name} (${email})</p>
-            <p><strong>Subject:</strong> ${subject}</p>
-            <p><strong>Message:</strong></p>
-            <p>${message}</p>
-            <hr/>
-            <p><small>Received at: ${new Date().toLocaleString()}</small></p>
-         `,
-      };
+      // Try to send emails (but don't fail if email sending fails)
+      let emailsSent = false;
+      try {
+         if ( process.env.EMAIL_PASSWORD) {
+            // Send email to Nithin
+            const mailOptions = {
+               from: process.env.EMAIL_USER || "nithin30302@gmail.com",
+               to: process.env.NITHIN_EMAIL || "nithin30302@gmail.com",
+               subject: `New Contact Form Submission: ${subject}`,
+               html: `
+                  <h2>New Contact Message</h2>
+                  <p><strong>From:</strong> ${name} (${email})</p>
+                  <p><strong>Subject:</strong> ${subject}</p>
+                  <p><strong>Message:</strong></p>
+                  <p>${message}</p>
+                  <hr/>
+                  <p><small>Received at: ${new Date().toLocaleString()}</small></p>
+               `,
+            };
 
-      // Send confirmation email to visitor
-      const confirmationEmail = {
-         from: process.env.EMAIL_USER,
-         to: email,
-         subject: "We received your message",
-         html: `
-            <h2>Thank you for reaching out!</h2>
-            <p>Hi ${name},</p>
-            <p>We've received your message and will get back to you as soon as possible.</p>
-            <p><strong>Your Message Details:</strong></p>
-            <p><strong>Subject:</strong> ${subject}</p>
-            <p><strong>Message:</strong> ${message}</p>
-            <hr/>
-            <p>Best regards,<br/>Nithin's Portfolio Team</p>
-         `,
-      };
+            // Send confirmation email to visitor
+            const confirmationEmail = {
+               from: process.env.EMAIL_USER || "nithin30302@gmail.com",
+               to: email,
+               subject: "We received your message",
+               html: `
+                  <h2>Thank you for reaching out!</h2>
+                  <p>Hi ${name},</p>
+                  <p>We've received your message and will get back to you as soon as possible.</p>
+                  <p><strong>Your Message Details:</strong></p>
+                  <p><strong>Subject:</strong> ${subject}</p>
+                  <p><strong>Message:</strong> ${message}</p>
+                  <hr/>
+                  <p>Best regards,<br/>Nithin's Portfolio Team</p>
+               `,
+            };
 
-      // Send both emails
-      await transporter.sendMail(mailOptions);
-      await transporter.sendMail(confirmationEmail);
+            // Send both emails
+            await transporter.sendMail(mailOptions);
+            await transporter.sendMail(confirmationEmail);
+            emailsSent = true;
+            console.log("✅ Contact emails sent successfully");
+         } else {
+            console.log("⚠️  Email credentials not configured, skipping email notifications");
+         }
+      } catch (emailError) {
+         console.log("⚠️  Error sending emails (message still saved):", emailError.message);
+      }
 
       return res.status(200).json({
          success: true,
-         message: "Message sent successfully! You will receive a confirmation email shortly.",
+         message: emailsSent 
+            ? "Message sent successfully! You will receive a confirmation email shortly."
+            : "Message sent successfully! We'll get back to you soon.",
          data: contact,
       });
    } catch (error) {
-      console.log("Error sending contact message:", error);
+      console.log("❌ Error in sendContactMessage:", error);
+      console.log("Error details:", {
+         message: error.message,
+         name: error.name,
+         stack: error.stack?.split('\n')[0]
+      });
+      
       return res.status(500).json({
          success: false,
          message: "Error sending message. Please try again later.",
+         error: process.env.NODE_ENV === 'development' ? error.message : undefined
       });
    }
 };

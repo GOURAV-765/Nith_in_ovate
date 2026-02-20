@@ -52,7 +52,7 @@ const Contact = () => {
       const response = await axios.post(`${BASE_URL}/contact/send`, formData);
 
       if (response.data.success) {
-        toast.success("Message sent successfully! Check your email for confirmation.");
+        toast.success(response.data.message || "Message sent successfully!");
         setFormData({
           name: "",
           email: "",
@@ -61,8 +61,12 @@ const Contact = () => {
         });
       }
     } catch (error) {
-      console.log("Error sending message:", error);
-      toast.error(error.response?.data?.message || "Failed to send message. Please try again.");
+      console.error("Error sending message:", error);
+      console.error("Error response:", error.response?.data);
+      const errorMessage = error.response?.data?.message || 
+                          error.response?.data?.error ||
+                          "Failed to send message. Please try again.";
+      toast.error(errorMessage);
     } finally {
       setIsLoading(false);
     }
