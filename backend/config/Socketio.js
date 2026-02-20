@@ -10,7 +10,7 @@ console.log("[Socket.IO] Initializing...");
 const io = new Server(server, {
    cors: {
       origin: process.env.NODE_ENV === 'production'
-         ? "https://nith-in-ovate.onrender.com"
+         ? "https://devnithin.xyz"
          : "http://localhost:3000",
       credentials: true,
       methods: ["GET", "POST"],
