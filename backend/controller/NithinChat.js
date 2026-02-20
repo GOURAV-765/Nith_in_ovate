@@ -2,7 +2,7 @@ const NithinChat = require("../models/NithinChat");
 const nodemailer = require("nodemailer");
 const { io, getReceiverSocketId } = require("../config/Socketio");
 
-const NITHIN_ID = "fadbe442-b453-4baa-ba28-3d442708adcd";
+const NITHIN_ID = "2663e4d5-596f-444f-a864-08f47993b7b5";
 
 // Email transporter
 const transporter = nodemailer.createTransport({
@@ -73,7 +73,7 @@ exports.sendMessageToNithin = async (req, res) => {
                      <p><strong>Message:</strong></p>
                      <p style="background: white; padding: 15px; border-left: 4px solid #667eea; border-radius: 4px;">${message}</p>
                      <p style="margin-top: 20px; color: #666; font-size: 14px;">
-                        <a href="${process.env.NODE_ENV === 'production' ? 'https://nithin-5pwd.onrender.com' : 'http://localhost:3000'}" style="color: #667eea; text-decoration: none; font-weight: bold;">
+                        <a href="${process.env.NODE_ENV === 'production' ? 'https://nith-in-ovate.onrender.com' : 'http://localhost:3000'}" style="color: #667eea; text-decoration: none; font-weight: bold;">
                            👉 Click here to reply to this visitor
                         </a>
                      </p>

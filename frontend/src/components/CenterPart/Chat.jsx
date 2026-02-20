@@ -15,7 +15,7 @@ import axios from "axios";
 import { io } from "socket.io-client";
 import NithinChatInterface from "./NithinChatInterface";
 
-const NITHIN_ID = "fadbe442-b453-4baa-ba28-3d442708adcd";
+const NITHIN_ID = "2663e4d5-596f-444f-a864-08f47993b7b5";
 const BASE_URL = process.env.NODE_ENV === 'development'
    ? "http://localhost:4000/api"
    : "https://nith-in-ovate.onrender.com/api";
