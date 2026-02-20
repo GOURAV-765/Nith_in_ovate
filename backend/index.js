@@ -24,7 +24,7 @@ app.use(cookieParser());
 app.use(
   cors({
     origin: process.env.NODE_ENV === 'production' 
-      ? "https://nithin-5pwd.onrender.com"
+      ? "https://devnithin.xyz"
       : "http://localhost:3000",
     credentials: true,
   })

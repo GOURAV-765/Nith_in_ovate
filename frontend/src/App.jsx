@@ -45,6 +45,7 @@ const App = () => {
     // Fetch data in background without blocking UI
     fetchDetails();
     addDetails();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [fetchSubmissionDetails, addProfileVisitor, getPreviosReq, fetchDetailsforGithub, fetchGitHubRepos, fetchGridData, connectSocket, getUsersForSideBar])
   
   const [loading, setLoading] = useState(true);
