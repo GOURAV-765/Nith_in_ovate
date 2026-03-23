@@ -16,7 +16,7 @@ const DUMMY_CHAT_DATA = {
     { _id: "user3", username: "Mike Johnson", email: "mike@example.com", profilePic: "", lastMessage: "Thanks for the update!" },
   ],
   selectedUser: null,
-  onlineUsers: ["user1", "user2"],
+  onlineUsers: ["user1"],
 };
 
 export const useChatStore = create((set, get) => ({

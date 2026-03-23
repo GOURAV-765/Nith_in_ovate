@@ -9,8 +9,8 @@ const userId = localStorage.getItem("userId") || null;
 
 // Dummy data for instant rendering
 const DUMMY_BACKEND_DATA = {
-   totalProfileViews: 156,
-   online: 9,
+   totalProfileViews: 238,
+   online: 1,
    AiMessages: [],
 };
 
