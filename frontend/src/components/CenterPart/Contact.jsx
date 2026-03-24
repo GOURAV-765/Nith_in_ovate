@@ -6,7 +6,7 @@ import { FaLinkedin } from "react-icons/fa";
 import { VscGithubInverted } from "react-icons/vsc";
 
 const BASE_URL = process.env.NODE_ENV === 'development'
-   ? "http://localhost:4000/api"
+   ? "http://localhost:5000/api"
    : "https://nith-in-ovate.onrender.com/api";
 
 const Contact = () => {

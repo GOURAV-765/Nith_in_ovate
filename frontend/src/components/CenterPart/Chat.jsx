@@ -15,9 +15,9 @@ import axios from "axios";
 import { io } from "socket.io-client";
 import NithinChatInterface from "./NithinChatInterface";
 
-const NITHIN_ID = "2663e4d5-596f-444f-a864-08f47993b7b5";
+const NITHIN_ID = "f1633168-811d-4225-98e0-982b415951be";
 const BASE_URL = process.env.NODE_ENV === 'development'
-   ? "http://localhost:4000/api"
+   ? "http://localhost:5000/api"
    : "https://nith-in-ovate.onrender.com/api";
 
 const Chat = ({ setShowMessage }) => {
@@ -50,7 +50,7 @@ const RegularChat = ({ setShowMessage, userId }) => {
     if (!userId || socketRef.current) return;
 
     const socketUrl = process.env.NODE_ENV === "development"
-      ? "http://localhost:4000"
+      ? "http://localhost:5000"
       : "https://nith-in-ovate.onrender.com";
 
     const socket = io(socketUrl, {

@@ -2,7 +2,7 @@ import { create } from "zustand";
 import axios from "axios";
 
 const BASE_URL = process.env.NODE_ENV === 'development'
-   ? "http://localhost:4000/api"
+   ? "http://localhost:5000/api"
    :"https://nith-in-ovate.onrender.com/api";
 
 const userId = localStorage.getItem("userId") || null;
@@ -22,11 +22,12 @@ export const useBackendStore = create((set, get) => ({
 
    addProfileVisitor: async () => {
       try {
-         console.log("++++++++++++++++++",BASE_URL);
+         // console.log("++++++++++++++++++",BASE_URL);
          const response = await axios.put(`${BASE_URL}/visitor/addvisitor`, {
             userId,
          });
          set({ totalProfileViews: response.data.data.noOfVisitors });
+         if(get().totalProfileViews === 0) set({totalProfileViews: 1});
          if (userId === null) localStorage.setItem("userId", response.data.uuid);
       } catch (e) {
          console.log("Using dummy profile views - API error");
@@ -51,6 +52,7 @@ export const useBackendStore = create((set, get) => ({
          }, 3000);
 
          // Create the actual API request
+         // console.log(BASE_URL);
          const response = await axios.post(`${BASE_URL}/ai/airequest`, {
             message: msg,
             userId: localStorage.getItem("userId"),

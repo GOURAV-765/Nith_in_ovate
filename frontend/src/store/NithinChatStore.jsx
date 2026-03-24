@@ -3,7 +3,7 @@ import axios from "axios";
 import toast from "react-hot-toast";
 
 const BASE_URL = process.env.NODE_ENV === 'development'
-   ? "http://localhost:4000/api"
+   ? "http://localhost:5000/api"
    : "https://nith-in-ovate.onrender.com/api";
 
 export const useNithinChatStore = create((set, get) => ({

@@ -4,7 +4,7 @@ import toast from "react-hot-toast";
 import { io } from "socket.io-client";
 
 const BASE_URL = process.env.NODE_ENV === 'development'
-   ? "http://localhost:4000/api"
+   ? "http://localhost:5000/api"
    :"https://nith-in-ovate.onrender.com/api";
 
 // Dummy chat data for instant load
@@ -137,17 +137,17 @@ export const useChatStore = create((set, get) => ({
    connectSocket: () => {
       const userId = localStorage.getItem("userId");
       if (!userId || get().socket?.connected) {
-         console.log("[ChatStore] Socket already connected or no userId");
+         // console.log("[ChatStore] Socket already connected or no userId");
          return;
       }
 
       try {
          const socketUrl = process.env.NODE_ENV === "development"
-            ? "http://localhost:4000"
+            ? "http://localhost:5000"
             : "https://nith-in-ovate.onrender.com";
          
-         console.log("[ChatStore] Attempting to connect to:", socketUrl);
-         console.log("[ChatStore] User ID:", userId);
+         // console.log("[ChatStore] Attempting to connect to:", socketUrl);
+         // console.log("[ChatStore] User ID:", userId);
          
          const socket = io(socketUrl, {
             query: { userId },
@@ -158,21 +158,21 @@ export const useChatStore = create((set, get) => ({
          });
 
          socket.on("connect", () => {
-            console.log("[ChatStore] ✅ Socket connected with ID:", socket.id);
+            // console.log("[ChatStore] ✅ Socket connected with ID:", socket.id);
          });
 
          socket.on("connect_error", (error) => {
-            console.log("[ChatStore] ⚠️  Connection error:", error.message);
+            // console.log("[ChatStore] ⚠️  Connection error:", error.message);
          });
 
          socket.on("disconnect", (reason) => {
-            console.log("[ChatStore] ❌ Socket disconnected:", reason);
+            // console.log("[ChatStore] ❌ Socket disconnected:", reason);
          });
 
          set({ socket });
 
          socket.on("getOnlineUsers", (userIds) => {
-            console.log("[ChatStore] Online users:", userIds);
+            // console.log("[ChatStore] Online users:", userIds);
             set({ onlineUsers: userIds });
          });
 
@@ -180,7 +180,7 @@ export const useChatStore = create((set, get) => ({
             toast.success("You have a new notification");
          });
       } catch(e) {
-         console.log("[ChatStore] ❌ Socket connection error:", e);
+         // console.log("[ChatStore] ❌ Socket connection error:", e);
       }
    },
 

@@ -39,7 +39,7 @@ const NithinChatInterface = ({ setShowMessage }) => {
     if (!userId || socketRef.current) return;
 
     const socketUrl = process.env.NODE_ENV === "development"
-      ? "http://localhost:4000"
+      ? "http://localhost:5000"
       : "https://nith-in-ovate.onrender.com";
 
     const socket = io(socketUrl, {
