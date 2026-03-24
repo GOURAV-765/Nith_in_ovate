@@ -20,7 +20,7 @@ exports.AiChat = async (req, res) => {
       else if (lowerMsg.includes("tools") || lowerMsg.includes("languages") || lowerMsg.includes("skills")) promptData = JSON.stringify(AllData.toolslanguage, null, 2);
       else promptData = JSON.stringify(AllData, null, 2);
       
-
+      // console.log("here")
       const chatCompletion = await groq.chat.completions.create({
          messages: [
          {
@@ -49,6 +49,8 @@ exports.AiChat = async (req, res) => {
          stream: false,
          stop: null,
       });
+
+      // console.log(chatCompletion);
 
       const aiResponse = chatCompletion.choices[0].message.content;
 

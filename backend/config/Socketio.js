@@ -11,7 +11,7 @@ const io = new Server(server, {
    cors: {
       origin: process.env.NODE_ENV === 'production'
          ? "https://devnithin.xyz"
-         : "http://localhost:3000",
+         : "http://localhost:4000",
       credentials: true,
       methods: ["GET", "POST"],
    },

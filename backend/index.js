@@ -25,7 +25,7 @@ app.use(
   cors({
     origin: process.env.NODE_ENV === 'production' 
       ? "https://devnithin.xyz"
-      : "http://localhost:3000",
+      : "http://localhost:4000",
     credentials: true,
   })
 );
