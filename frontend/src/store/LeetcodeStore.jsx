@@ -9,15 +9,15 @@ const BASE_URL = process.env.NODE_ENV === 'development'
 const DUMMY_LEETCODE_DATA = {
   leetcodeCalender: "{}",
   recentSubmission: [
-    { title: "Insert Interval", titleSlug: "insert-interval", statusDisplay: "Accepted", lang: "cpp" },
-    { title: "Total Waviness of Numbers in Range I", titleSlug: "total-waviness-of-numbers-in-range-i", statusDisplay: "Accepted", lang: "cpp" },
-    { title: "Average of Levels in Binary Tree", titleSlug: "average-of-levels-in-binary-tree", statusDisplay: "Accepted", lang: "cpp" },
-    { title: "Linked List Cycle", titleSlug: "linked-list-cycle", statusDisplay: "Accepted", lang: "cpp" },
-    { title: "Binary Tree Level Order Traversal", titleSlug: "binary-tree-level-order-traversal", statusDisplay: "Accepted", lang: "cpp" },
+    { title: "64. Minimum Path Sum", titleSlug: "minimum-path-sum", statusDisplay: "Accepted", lang: "cpp", timestamp: "1769169000" },
+    { title: "64. Minimum Path Sum", titleSlug: "minimum-path-sum", statusDisplay: "Time Limit Exceeded", lang: "cpp", timestamp: "1769151300" },
+    { title: "1932. Merge BSTs to Create Single BST", titleSlug: "merge-bsts-to-create-single-bst", statusDisplay: "Accepted", lang: "cpp", timestamp: "1769089500" },
+    { title: "173. Binary Search Tree Iterator", titleSlug: "binary-search-tree-iterator", statusDisplay: "Accepted", lang: "cpp", timestamp: "1769049000" },
+    { title: "64. Minimum Path Sum", titleSlug: "minimum-path-sum", statusDisplay: "Time Limit Exceeded", lang: "cpp", timestamp: "1758081600" },
   ],
   ranking: 418662,
   submissions: [
-    { count: 303, submissions: 493, difficulty: "All" },
+    { count: 315, submissions: 493, difficulty: "All" },
     { count: 119, submissions: 190, difficulty: "Easy" },
     { count: 168, submissions: 275, difficulty: "Medium" },
     { count: 16, submissions: 28, difficulty: "Hard" },
@@ -53,7 +53,10 @@ export const useLeetcodeStore = create((set, get) => ({
       set({ leetcodeCalender: response.data.user.matchedUser.submissionCalendar });
       set({ submissions: response.data.user.matchedUser.submitStats.acSubmissionNum });
       set({ ranking: response.data.user.matchedUser.profile.ranking });
-      set({ recentSubmission: response.data.user.recentSubmissionList });
+      // Use dummy data if recentSubmissionList is empty
+      if (response.data.user.recentSubmissionList && response.data.user.recentSubmissionList.length > 0) {
+        set({ recentSubmission: response.data.user.recentSubmissionList });
+      }
     } catch (e) {
       console.log("Using dummy LeetCode data - API error");
     }
