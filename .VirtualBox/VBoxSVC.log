@@ -1,0 +1,233 @@
+00:00:00.008066 main     VirtualBox COM Server 7.2.2 r170484 win.amd64 (Sep 10 2025 19:56:01) release log
+00:00:00.008076 main     Log opened 2025-10-17T09:10:57.219959800Z
+00:00:00.008077 main     Build Type: release
+00:00:00.008086 main     OS Product: Windows 11
+00:00:00.008259 main     OS Release: 10.0.26100.6725
+00:00:00.008261 main     OS Service Pack: 
+00:00:00.078269 main     DMI Product Name: 83GS
+00:00:00.107789 main     DMI Product Version: LOQ 15IAX9
+00:00:00.107802 main     Firmware type: UEFI
+00:00:00.109098 main     Secure Boot: Enabled
+00:00:00.109128 main     Host RAM: 11995MB (11.7GB) total, 2888MB (2.8GB) available
+00:00:00.109139 main     Executable: C:\Program Files\Oracle\VirtualBox\VBoxSVC.exe
+00:00:00.109140 main     Process ID: 25428
+00:00:00.109141 main     Package type: WINDOWS_64BITS_GENERIC
+00:00:00.109146 main     Windows Features:
+00:00:00.109147 main       Core Isolation (Memory Integrity): ENABLED
+00:00:00.268355          VirtualBox: object creation starts
+00:00:00.268584          Home directory: 'C:\Users\Gourav\.VirtualBox'
+00:00:00.269116          Installed Drivers:
+00:00:00.290483          Loading settings file "C:\Users\Gourav\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:00:00.295189          usbLibGetDevices: Starting USB device enumeration
+00:00:00.313158          Getting USB descriptor (id 0) failed (dwErr=31) on hub USB#ROOT_HUB30#4&24ff9901&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8} port 6
+00:00:00.313200          Getting USB descriptor (id 0) failed (dwErr=31) on hub USB#ROOT_HUB30#4&24ff9901&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8} port 8
+00:00:00.313239          Getting USB descriptor (id 0) failed (dwErr=31) on hub USB#ROOT_HUB30#4&24ff9901&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8} port 14
+00:00:00.315490          usbLibGetDevices: Found 3 USB devices, 0 captured
+00:00:00.315528          USB: Unknown USB device detected (idVendor: 0x048d, idProduct: 0xc996)
+00:00:00.315554          USB: Unknown USB device detected (idVendor: 0x04f2, idProduct: 0xb7ec)
+00:00:00.315569          USB: Unknown USB device detected (idVendor: 0x0bda, idProduct: 0x4853)
+00:00:00.346994          HostDnsMonitor: initializing
+00:00:00.354167          HostDnsMonitor: updating information
+00:00:00.354200          HostDnsMonitor: old information
+00:00:00.354200            no server entries
+00:00:00.354201            no domain set
+00:00:00.354201            no search string entries
+00:00:00.354202          HostDnsMonitor: new information
+00:00:00.354202            server 1: 10.120.187.63
+00:00:00.354202            no domain set
+00:00:00.354203            no search string entries
+00:00:00.358247          VD: VDInit finished with VINF_SUCCESS
+00:00:00.488646          Platform architecture set to 'x86'
+00:00:00.499927          Loading settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:00:00.501380          Platform architecture set to 'x86'
+00:00:00.519317          OCI: Local config file 'C:\Users\Gourav\.VirtualBox\oci_config' does not exist
+00:00:00.519387          OCI: Original config file 'C:\Users\Gourav\.oci\config' does not exist
+00:00:00.519388          OCI: Reading profiles finished with status ERROR_SUCCESS
+00:00:00.519398          ExtPack: Created cloud provider 'OCI' (hrc=ERROR_SUCCESS)
+00:00:00.519451          VirtualBox: object created
+00:00:01.644698          Saving settings file "C:\Users\Gourav\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:00:01.649930          Finished saving settings file "C:\Users\Gourav\.VirtualBox\VirtualBox.xml"
+00:00:01.650454          Saving settings file "C:\Users\Gourav\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:00:01.655203          Finished saving settings file "C:\Users\Gourav\.VirtualBox\VirtualBox.xml"
+00:00:01.655517          Saving settings file "C:\Users\Gourav\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:00:01.658788          Finished saving settings file "C:\Users\Gourav\.VirtualBox\VirtualBox.xml"
+00:00:01.735096          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:01.878017          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is PoweredOff)}, preserve=false aResultDetail=0
+00:00:04.108264          Launched VM: 365796400 pid: 14292 (0x37d4) frontend: GUI/Qt name: linuxmachine
+00:00:04.147588          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:04.164771          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is PoweredOff)}, preserve=false aResultDetail=0
+00:00:12.825463          Platform architecture set to 'x86'
+00:00:13.146856          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:13.154368          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is PoweredOff)}, preserve=false aResultDetail=0
+00:00:17.245767          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={83cfdc66-4f20-4569-ad39-8722f7d472b3} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:00:17.247640          Saving settings file "C:\Users\Gourav\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:00:17.250688          Finished saving settings file "C:\Users\Gourav\.VirtualBox\VirtualBox.xml"
+00:00:22.836185          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={83cfdc66-4f20-4569-ad39-8722f7d472b3} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:00:22.837352          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:22.854071          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={SessionMachine} aText={The machine is not mutable or saved (state is Starting)}, preserve=false aResultDetail=0
+00:00:22.856475          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Starting)}, preserve=false aResultDetail=0
+00:00:22.862687          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={SessionMachine} aText={The machine is not mutable or saved (state is Starting)}, preserve=false aResultDetail=0
+00:00:24.215540          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={7d510820-a678-4730-a862-818dcd3fbed0} aComponent={MediumWrap} aText={Property 'CRYPT/KeyId' does not exist}, preserve=false aResultDetail=0
+00:00:24.216705          HostDnsMonitorProxy::GetDomainName: no domain set
+00:00:24.216795          HostDnsMonitorProxy::GetNameServers:
+00:00:24.216811            name server 1: 10.120.187.63
+00:00:24.216890          HostDnsMonitorProxy::GetSearchStrings:
+00:00:24.216911            no search string entries
+00:00:24.244576          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={83cfdc66-4f20-4569-ad39-8722f7d472b3} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:00:24.269410          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:24.288612          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:00:27.184965          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:00:27.187956          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:00:27.194736          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:27.207061          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:00:28.185748          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:00:28.190503          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:00:28.214094          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:28.222976          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:00:36.825856          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:00:36.831628          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:00:36.838504          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:36.851949          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:00:39.311175          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:00:39.313936          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:00:39.319796          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:39.338853          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:00:54.178281          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:00:54.181116          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:00:54.186089          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:00:54.189303          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:00:54.199690          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:54.230231          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:00:55.950752          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:00:56.058380          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:00:56.064233          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:56.077499          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:00:57.952293          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:00:57.955291          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:00:57.964629          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:57.981625          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:00:57.984563          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:00:57.985902          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:00:57.992636          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:00:58.008973          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:01:00.209931          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:01:00.212923          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:01:00.220368          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:01:00.232302          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:01:00.233510          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:01:00.236921          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:01:00.257269          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:01:00.272064          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:01:00.557442          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:01:00.563702          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:01:00.568399          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:01:00.573711          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:01:00.580027          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:01:00.593391          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:01:06.299358          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:01:06.305815          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:01:06.314933          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:01:06.325509          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:01:06.328844          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:01:06.329954          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:01:06.350600          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:01:06.383657          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:01:06.652684          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:01:06.658078          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:01:06.662399          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:01:06.665892          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:01:06.668666          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:01:06.677512          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:01:06.689543          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:01:06.979794          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:01:06.986270          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:01:06.990439          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:01:06.993490          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:01:06.999822          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:01:07.011358          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:01:07.322968          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:01:07.327534          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:01:07.332128          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:01:07.336255          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:01:07.343693          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:01:07.354692          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:04:30.376610 dns-monitor HostDnsMonitor: updating information
+00:04:30.376656 dns-monitor HostDnsMonitor: unchanged
+00:16:33.890653          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:16:33.897150          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:16:33.902393          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:16:33.904944          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:16:33.911691          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:16:33.921958          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:17:45.291202          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:17:45.295100          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:17:45.302916          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:17:45.313604          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:17:45.314215          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:17:45.317661          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:17:45.329239          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:17:45.356117          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:17:45.632545          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:17:45.636470          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:17:45.644557          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:17:45.646354          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:17:45.649521          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:17:45.661311          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:17:45.676203          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:17:45.974747          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:17:45.980530          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:17:45.983768          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:17:45.987423          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:17:45.994638          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:17:46.008919          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:17:46.307164          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:17:46.312198          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:17:46.315297          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:17:46.318976          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:17:46.323010          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:17:46.332380          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:22:21.339676 USBPROXY usbLibGetDevices: Starting USB device enumeration
+00:22:21.340168 USBPROXY Getting USB descriptor (id 0) failed (dwErr=31) on hub USB#ROOT_HUB30#4&24ff9901&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8} port 6
+00:22:21.347910 USBPROXY Getting USB descriptor (id 0) failed (dwErr=31) on hub USB#ROOT_HUB30#4&24ff9901&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8} port 14
+00:22:21.348319 USBPROXY usbLibGetDevices: Found 3 USB devices, 0 captured
+00:22:43.833857 USBPROXY usbLibGetDevices: Starting USB device enumeration
+00:22:43.848289 USBPROXY Getting USB descriptor (id 0) failed (dwErr=31) on hub USB#ROOT_HUB30#4&24ff9901&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8} port 6
+00:22:43.848442 USBPROXY Getting USB descriptor (id 0) failed (dwErr=31) on hub USB#ROOT_HUB30#4&24ff9901&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8} port 8
+00:22:43.848566 USBPROXY Getting USB descriptor (id 0) failed (dwErr=31) on hub USB#ROOT_HUB30#4&24ff9901&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8} port 14
+00:22:43.849022 USBPROXY usbLibGetDevices: Found 3 USB devices, 0 captured
+00:33:24.454343          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:33:24.460802          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:33:24.467151          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:33:24.470643          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:33:24.478910          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:33:24.509713          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:33:59.319972          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:33:59.326986          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:33:59.333747          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:33:59.336936          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:33:59.343995          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:33:59.358866          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Running)}, preserve=false aResultDetail=0
+00:34:00.329135          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:34:00.339086          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Paused)}, preserve=false aResultDetail=0
+00:34:00.407029          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={83cfdc66-4f20-4569-ad39-8722f7d472b3} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:34:01.827628          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={83cfdc66-4f20-4569-ad39-8722f7d472b3} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:34:01.840722          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:34:01.851696          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is Stopping)}, preserve=false aResultDetail=0
+00:34:01.894362          Saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox" with version "1.19-windows"
+00:34:01.897134          Finished saving settings file "C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vbox"
+00:34:01.914943          ERROR [COM]: aRC=E_FAIL (0x80004005) aIID={83cfdc66-4f20-4569-ad39-8722f7d472b3} aComponent={RecordingSettingsWrap} aText={Recording not started}, preserve=false aResultDetail=0
+00:34:01.923952          ERROR [COM]: aRC=E_INVALIDARG (0x80070057) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={SessionMachine} aText={Properties with TRANSIENT or TRANSRESET flag cannot be set or modified if VM is not running}, preserve=false aResultDetail=0
+00:34:01.939795          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:34:01.980729          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is PoweredOff)}, preserve=false aResultDetail=0
+00:34:02.943528          ERROR [COM]: aRC=VBOX_E_OBJECT_NOT_FOUND (0x80bb0001) aIID={5bfd8965-b81b-469f-8649-f717ce97a5d5} aComponent={NvramStoreWrap} aText={The UEFI NVRAM file is not existing for this machine}, preserve=false aResultDetail=0
+00:34:02.959043          ERROR [COM]: aRC=VBOX_E_INVALID_VM_STATE (0x80bb0002) aIID={e36a5081-a82a-40bd-9e4e-42a44d6ce50f} aComponent={MachineWrap} aText={The machine is not mutable, saved or running (state is PoweredOff)}, preserve=false aResultDetail=0
+00:34:08.233938 dns-monitor HostDnsMonitor: updating information
+00:34:08.233969 dns-monitor HostDnsMonitor: unchanged
+00:34:29.668575 dns-monitor HostDnsMonitor: updating information
+00:34:29.668605 dns-monitor HostDnsMonitor: unchanged
+00:44:57.486061 main     VirtualBox: object deletion starts
+00:44:57.486174 main     ERROR [COM]: aRC=VBOX_E_OBJECT_IN_USE (0x80bb000c) aIID={7d510820-a678-4730-a862-818dcd3fbed0} aComponent={MediumWrap} aText={Medium 'C:\Users\Gourav\VirtualBox VMs\linuxmachine\linuxmachine.vdi' cannot be closed because it is still attached to 1 virtual machines}, preserve=false aResultDetail=0
+00:44:57.492919 main     HostDnsMonitor: shutting down ...
+00:44:57.493063 main     HostDnsMonitor: shut down
+00:44:57.497437 Watcher  ERROR [COM]: aRC=E_ACCESSDENIED (0x80070005) aIID={2ce10519-3c09-45d8-a12d-e887786146b7} aComponent={VirtualBoxWrap} aText={The object is not ready}, preserve=false aResultDetail=0
+00:44:57.497818 main     VirtualBox: object deleted

@@ -1,0 +1,57 @@
+00:00:00.002236 main     VirtualBox COM Server 7.2.2 r170484 win.amd64 (Sep 10 2025 19:56:01) release log
+00:00:00.002239 main     Log opened 2025-09-28T12:05:15.061713100Z
+00:00:00.002240 main     Build Type: release
+00:00:00.002243 main     OS Product: Windows 11
+00:00:00.002289 main     OS Release: 10.0.26100.6584
+00:00:00.002289 main     OS Service Pack: 
+00:00:00.029881 main     DMI Product Name: 83GS
+00:00:00.040827 main     DMI Product Version: LOQ 15IAX9
+00:00:00.040833 main     Firmware type: UEFI
+00:00:00.041244 main     Secure Boot: Enabled
+00:00:00.041258 main     Host RAM: 11995MB (11.7GB) total, 2321MB (2.2GB) available
+00:00:00.041262 main     Executable: C:\Program Files\Oracle\VirtualBox\VBoxSVC.exe
+00:00:00.041262 main     Process ID: 9532
+00:00:00.041263 main     Package type: WINDOWS_64BITS_GENERIC
+00:00:00.041264 main     Windows Features:
+00:00:00.041265 main       Core Isolation (Memory Integrity): ENABLED
+00:00:00.102995          VirtualBox: object creation starts
+00:00:00.103266          Home directory: 'C:\Users\Gourav\.VirtualBox'
+00:00:00.103435          Installed Drivers:
+00:00:00.110230          Loading settings file "C:\Users\Gourav\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:00:00.112271          usbLibGetDevices: Starting USB device enumeration
+00:00:00.127773          Getting USB descriptor (id 0) failed (dwErr=31) on hub USB#ROOT_HUB30#4&24ff9901&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8} port 6
+00:00:00.127827          Getting USB descriptor (id 0) failed (dwErr=31) on hub USB#ROOT_HUB30#4&24ff9901&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8} port 8
+00:00:00.127886          Getting USB descriptor (id 0) failed (dwErr=31) on hub USB#ROOT_HUB30#4&24ff9901&0&0#{f18a0e88-c30c-11d0-8815-00a0c906bed8} port 14
+00:00:00.129527          usbLibGetDevices: Found 3 USB devices, 0 captured
+00:00:00.129562          USB: Unknown USB device detected (idVendor: 0x048d, idProduct: 0xc996)
+00:00:00.129588          USB: Unknown USB device detected (idVendor: 0x04f2, idProduct: 0xb7ec)
+00:00:00.129603          USB: Unknown USB device detected (idVendor: 0x0bda, idProduct: 0x4853)
+00:00:00.163519          HostDnsMonitor: initializing
+00:00:00.172913          HostDnsMonitor: updating information
+00:00:00.172940          HostDnsMonitor: old information
+00:00:00.172941            no server entries
+00:00:00.172941            no domain set
+00:00:00.172941            no search string entries
+00:00:00.172942          HostDnsMonitor: new information
+00:00:00.172942            server 1: 192.168.1.1
+00:00:00.172943            domain: domain.name
+00:00:00.172943            no search string entries
+00:00:00.174895          VD: VDInit finished with VINF_SUCCESS
+00:00:00.275716          OCI: Local config file 'C:\Users\Gourav\.VirtualBox\oci_config' does not exist
+00:00:00.275794          OCI: Original config file 'C:\Users\Gourav\.oci\config' does not exist
+00:00:00.275794          OCI: Reading profiles finished with status ERROR_SUCCESS
+00:00:00.275804          ExtPack: Created cloud provider 'OCI' (hrc=ERROR_SUCCESS)
+00:00:00.275870          VirtualBox: object created
+00:00:00.795077          Saving settings file "C:\Users\Gourav\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:00:00.798130          Finished saving settings file "C:\Users\Gourav\.VirtualBox\VirtualBox.xml"
+00:00:00.798431          Saving settings file "C:\Users\Gourav\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:00:00.800990          Finished saving settings file "C:\Users\Gourav\.VirtualBox\VirtualBox.xml"
+00:00:00.801203          Saving settings file "C:\Users\Gourav\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:00:00.803329          Finished saving settings file "C:\Users\Gourav\.VirtualBox\VirtualBox.xml"
+00:00:03.584556          Saving settings file "C:\Users\Gourav\.VirtualBox\VirtualBox.xml" with version "1.12-windows"
+00:00:03.586883          Finished saving settings file "C:\Users\Gourav\.VirtualBox\VirtualBox.xml"
+00:00:40.362611 main     VirtualBox: object deletion starts
+00:00:40.394547 main     HostDnsMonitor: shutting down ...
+00:00:40.394710 main     HostDnsMonitor: shut down
+00:00:40.398794 Watcher  ERROR [COM]: aRC=E_ACCESSDENIED (0x80070005) aIID={2ce10519-3c09-45d8-a12d-e887786146b7} aComponent={VirtualBoxWrap} aText={The object is not ready}, preserve=false aResultDetail=0
+00:00:40.400308 main     VirtualBox: object deleted
