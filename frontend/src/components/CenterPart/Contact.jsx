@@ -4,6 +4,7 @@ import toast from "react-hot-toast";
 import { Loader } from "lucide-react";
 import { FaLinkedin } from "react-icons/fa";
 import { VscGithubInverted } from "react-icons/vsc";
+import DecryptedText from "../DecryptedText";
 
 const BASE_URL = process.env.NODE_ENV === 'development'
    ? "http://localhost:5000/api"
@@ -62,10 +63,9 @@ const Contact = () => {
       }
     } catch (error) {
       console.error("Error sending message:", error);
-      console.error("Error response:", error.response?.data);
       const errorMessage = error.response?.data?.message || 
-                          error.response?.data?.error ||
-                          "Failed to send message. Please try again.";
+                           error.response?.data?.error ||
+                           "Failed to send message. Please try again.";
       toast.error(errorMessage);
     } finally {
       setIsLoading(false);
@@ -73,129 +73,152 @@ const Contact = () => {
   };
 
   return (
-    <div className="bg-black/40 min-h-screen flex flex-col items-center justify-center px-2 md:px-4">
+    <div className="bg-transparent min-h-screen flex flex-col items-center justify-center px-2 md:px-4">
       <div className="relative w-full flex items-center justify-center mb-6 py-2">
-        <h1 className="md:text-3xl text-xl font-semibold text-white relative z-10">
-          Reach out
+        <h1 className="md:text-3xl text-xl font-semibold text-white relative z-10 cyan-glow-text cursor-default">
+          <DecryptedText text="Reach out" />
         </h1>
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-slate-900/80 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-purple-950/20 to-transparent pointer-events-none" />
       </div>
 
-      <div className="max-w-3xl border border-white/30 rounded-3xl md:px-6 py-3 md:py-6 w-full grid md:grid-cols-2 gap-6 items-center">
+      <div className="max-w-3xl premium-card rounded-3xl md:px-6 py-4 md:py-6 w-full grid md:grid-cols-2 gap-6 items-center">
         {/* Info Section */}
-        <div className="text-gray-200 bg-black/20 rounded-2xl shadow-lg p-6 h-full border border-white/10 md:space-y-4 space-y-1  mb-0 md:mb-0 ">
-          <p className="font-medium">
-            I’ll get back to you once I receive your message. Or feel free to
-            reach out manually at
-            <a
-              href="mailto:nithin30302@gmail.com"
-              className="text-indigo-400 hover:underline ml-1"
-            >
-              nithin30302@gmail.com
-            </a>
-          </p>
-          <p className="font-medium">
-            Or reach me out at
-            <div className="text-yellow-50 cursor-pointer flex flex-col gap-2 font-semibold mt-2">
-              <span className="flex items-center gap-2 hover:text-yellow-200">
-                <FaLinkedin /> Linkedin
-              </span>
-              <span className="flex items-center gap-2 hover:text-yellow-200">
-                <VscGithubInverted /> GitHub
-              </span>
-
+        <div className="text-gray-300 bg-slate-950/25 rounded-2xl shadow-lg p-6 h-full border border-purple-500/10 md:space-y-4 space-y-2 relative flex flex-col justify-between">
+          <div>
+            <p className="font-medium text-sm leading-relaxed font-mono">
+              <span className="text-cyan-400 font-bold">&gt; COMMS SYSTEM ACTIVATED</span><br />
+              I’ll get back to you once I receive your message. Or feel free to
+              reach out manually at:
+              <a
+                href="mailto:nithin30302@gmail.com"
+                className="text-cyan-400 hover:text-cyan-200 block mt-1 font-bold transition-colors"
+              >
+                nithin30302@gmail.com
+              </a>
+            </p>
+            <div className="font-medium text-sm font-mono mt-4">
+              <span className="text-purple-400 font-bold">&gt; DIRECT CONNECTS:</span>
+              <div className="text-purple-300 cursor-pointer flex flex-col gap-2 font-semibold mt-2">
+                <span className="flex items-center gap-2 hover:text-cyan-300 hover:scale-105 duration-200 transition-all">
+                  <FaLinkedin className="text-cyan-400" /> Linkedin
+                </span>
+                <span className="flex items-center gap-2 hover:text-cyan-300 hover:scale-105 duration-200 transition-all">
+                  <VscGithubInverted className="text-cyan-400" /> GitHub
+                </span>
+              </div>
             </div>
-          </p>
+          </div>
           <img
             src="./Aeroplane.png"
             alt="Paper Plane"
-            className="w-full  mx-auto drop-shadow-lg animate animate-[planeTilt_4s_infinite_ease-in-out]"
+            className="w-full max-w-[180px] mx-auto drop-shadow-[0_0_15px_rgba(34,211,238,0.3)] animate-[planeTilt_4s_infinite_ease-in-out] mt-4"
           />
         </div>
 
-        {/* Form Section */}
-        <div className="bg-black/20 rounded-2xl w-full h-full shadow-lg p-6 border border-white/10 flex flex-col justify-center">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <h1 className="text-white text-center shadow-sm rounded-xl py-1 shadow-yellow-50 font-semibold text-2xl mb-2">
-              Send a message
+        {/* Form Section (Retro-Futuristic Terminal CLI) */}
+        <div className="bg-slate-950/50 rounded-2xl w-full h-full shadow-[0_0_20px_rgba(6,182,212,0.05)] p-6 border border-cyan-500/20 flex flex-col justify-center relative group">
+          {/* Cyber Brackets */}
+          <div className="absolute top-2 left-2 w-3.5 h-3.5 border-t border-l border-cyan-400/40 rounded-tl" />
+          <div className="absolute top-2 right-2 w-3.5 h-3.5 border-t border-r border-cyan-400/40 rounded-tr" />
+          <div className="absolute bottom-2 left-2 w-3.5 h-3.5 border-b border-l border-cyan-400/40 rounded-bl" />
+          <div className="absolute bottom-2 right-2 w-3.5 h-3.5 border-b border-r border-cyan-400/40 rounded-br" />
+
+          {/* Form UI */}
+          <form onSubmit={handleSubmit} className="space-y-4 font-mono text-xs">
+            <h1 className="text-white text-center border-b border-cyan-500/10 pb-2.5 font-bold text-base mb-4 text-cyan-300 cyan-glow-text uppercase tracking-widest flex items-center justify-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse inline-block" />
+              SECURE_COMMS_SHELL.SH
             </h1>
+            
             <div>
-              <label className="block text-sm text-gray-300 mb-1">
-                Your Name
+              <label className="block text-cyan-400/80 mb-1 text-[10px] uppercase font-bold tracking-wider">
+                visitor@ksnithin:~$ enter_name
               </label>
-              <input
-                value={formData.name}
-                type="text"
-                name="name"
-                onChange={handleChange}
-                placeholder="John Doe"
-                required
-                disabled={isLoading}
-                className="w-full px-4 py-2 rounded-lg bg-black/30 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-indigo-400 disabled:opacity-50"
-              />
+              <div className="relative flex items-center">
+                <span className="absolute left-3 text-cyan-400 font-bold">&gt;</span>
+                <input
+                  value={formData.name}
+                  type="text"
+                  name="name"
+                  onChange={handleChange}
+                  placeholder="John Doe"
+                  required
+                  disabled={isLoading}
+                  className="w-full pl-8 pr-4 py-2.5 rounded-lg bg-slate-950/80 text-cyan-200 placeholder-cyan-800/40 border border-cyan-500/20 focus:outline-none focus:border-cyan-400 focus:shadow-[0_0_10px_rgba(34,211,238,0.15)] transition-all disabled:opacity-50"
+                />
+              </div>
             </div>
 
             <div>
-              <label className="block text-sm text-gray-300 mb-1">
-                Email Address
+              <label className="block text-cyan-400/80 mb-1 text-[10px] uppercase font-bold tracking-wider">
+                visitor@ksnithin:~$ enter_email
               </label>
-              <input
-                value={formData.email}
-                type="email"
-                name="email"
-                onChange={handleChange}
-                placeholder="your@email.com"
-                required
-                disabled={isLoading}
-                className="w-full px-4 py-2 rounded-lg bg-black/30 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-indigo-400 disabled:opacity-50"
-              />
+              <div className="relative flex items-center">
+                <span className="absolute left-3 text-cyan-400 font-bold">&gt;</span>
+                <input
+                  value={formData.email}
+                  type="email"
+                  name="email"
+                  onChange={handleChange}
+                  placeholder="your@email.com"
+                  required
+                  disabled={isLoading}
+                  className="w-full pl-8 pr-4 py-2.5 rounded-lg bg-slate-950/80 text-cyan-200 placeholder-cyan-800/40 border border-cyan-500/20 focus:outline-none focus:border-cyan-400 focus:shadow-[0_0_10px_rgba(34,211,238,0.15)] transition-all disabled:opacity-50"
+                />
+              </div>
             </div>
 
             <div>
-              <label className="block text-sm text-gray-300 mb-1">
-                Subject
+              <label className="block text-cyan-400/80 mb-1 text-[10px] uppercase font-bold tracking-wider">
+                visitor@ksnithin:~$ enter_subject
               </label>
-              <input
-                value={formData.subject}
-                type="text"
-                name="subject"
-                onChange={handleChange}
-                placeholder="Project Collaboration"
-                required
-                disabled={isLoading}
-                className="w-full px-4 py-2 rounded-lg bg-black/30 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-indigo-400 disabled:opacity-50"
-              />
+              <div className="relative flex items-center">
+                <span className="absolute left-3 text-cyan-400 font-bold">&gt;</span>
+                <input
+                  value={formData.subject}
+                  type="text"
+                  name="subject"
+                  onChange={handleChange}
+                  placeholder="Project Collaboration"
+                  required
+                  disabled={isLoading}
+                  className="w-full pl-8 pr-4 py-2.5 rounded-lg bg-slate-950/80 text-cyan-200 placeholder-cyan-800/40 border border-cyan-500/20 focus:outline-none focus:border-cyan-400 focus:shadow-[0_0_10px_rgba(34,211,238,0.15)] transition-all disabled:opacity-50"
+                />
+              </div>
             </div>
 
             <div>
-              <label className="block text-sm text-gray-300 mb-1">
-                Message
+              <label className="block text-cyan-400/80 mb-1 text-[10px] uppercase font-bold tracking-wider">
+                visitor@ksnithin:~$ enter_message
               </label>
-              <textarea
-                value={formData.message}
-                name="message"
-                rows="4"
-                onChange={handleChange}
-                placeholder="Type your message here..."
-                required
-                disabled={isLoading}
-                className="w-full px-4 py-2 rounded-lg bg-black/30 text-white border border-white/20 focus:outline-none focus:ring-2 focus:ring-indigo-400 disabled:opacity-50"
-              ></textarea>
+              <div className="relative flex items-start">
+                <span className="absolute left-3 top-3 text-cyan-400 font-bold">&gt;</span>
+                <textarea
+                  value={formData.message}
+                  name="message"
+                  rows="4"
+                  onChange={handleChange}
+                  placeholder="Type transmission payload here..."
+                  required
+                  disabled={isLoading}
+                  className="w-full pl-8 pr-4 py-2.5 rounded-lg bg-slate-950/80 text-cyan-200 placeholder-cyan-800/40 border border-cyan-500/20 focus:outline-none focus:border-cyan-400 focus:shadow-[0_0_10px_rgba(34,211,238,0.15)] transition-all disabled:opacity-50"
+                ></textarea>
+              </div>
             </div>
 
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full flex justify-center gap-3 items-center py-3 group bg-cyan-500 hover:bg-cyan-600 disabled:bg-gray-600 transition text-white rounded-lg shadow-md disabled:cursor-not-allowed"
+              className="w-full flex justify-center gap-3 items-center py-3 bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-400/40 hover:border-cyan-400 text-cyan-300 hover:text-white rounded-lg shadow-[0_0_12px_rgba(34,211,238,0.08)] hover:shadow-[0_0_20px_rgba(34,211,238,0.22)] transition-all duration-300 font-bold uppercase tracking-widest disabled:bg-gray-800 disabled:text-gray-500 disabled:cursor-not-allowed cursor-pointer relative overflow-hidden"
             >
               {isLoading ? (
                 <>
-                  <Loader size={18} className="animate-spin" />
-                  <span>Sending...</span>
+                  <Loader size={14} className="animate-spin text-cyan-400" />
+                  <span>TRANSMITTING...</span>
                 </>
               ) : (
                 <>
-                  <span>Send Message</span>
+                  <span>INITIATE TRANSMISSION</span>
                   <span>📧</span>
                 </>
               )}

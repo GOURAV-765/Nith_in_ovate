@@ -1,5 +1,6 @@
 import React from "react";
 import ProjectCard from "./ProjectCard";
+import DecryptedText from "../DecryptedText";
 
 const Projects = () => {
   const projects = [
@@ -90,11 +91,11 @@ const Projects = () => {
   ];
   return (
     <div>
-      <div className="relative w-full flex items-center justify-center  border-gradient-to-r from-transparent via-black/80 to-transparent mb-6 py-2">
-        <h1 className="md:text-3xl text-xl md:font-semibold font-medium text-white relative z-10">
-          Project's
+      <div className="relative w-full flex items-center justify-center mb-6 py-2">
+        <h1 className="md:text-3xl text-xl md:font-semibold font-medium text-white relative z-10 cyan-glow-text cursor-default">
+          <DecryptedText text="Project's" />
         </h1>
-        <div className="absolute inset-0 bg-gradient-to-r border-gradient-to-r from-transparent via-slate-900/80 to-transparent pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-purple-950/20 to-transparent pointer-events-none" />
       </div>
       <div className="space-y-12">
         {

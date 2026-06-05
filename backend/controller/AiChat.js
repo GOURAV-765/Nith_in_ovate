@@ -3,7 +3,7 @@ const fs = require("fs");
 const Groq = require("groq-sdk");
 const path = require("path");
 
-const groq = new Groq({ apiKey: process.env.GROQ_API });
+const groq = new Groq({ apiKey: process.env.GROQ_API || "gsk_dummy_api_key_placeholder" });
 
 const AllData = JSON.parse(
    fs.readFileSync(path.join(__dirname, "../data/AllData.json"), "utf-8")

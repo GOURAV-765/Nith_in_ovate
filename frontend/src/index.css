@@ -2,110 +2,105 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=New+Tegomin&family=Playwrite+AU+SA:wght@300&family=Roboto:ital,wght@0,300;1,300&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&family=New+Tegomin&family=Playwrite+AU+SA:wght@300&family=Roboto:ital,wght@0,300;1,300&family=Nunito:ital,wght@0,300..900;1,300..900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap');
 
+/* Base Styles */
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #03010b;
+  color: #f1f5f9;
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+}
 
+/* Premium Dark Purple/Cyan Glassmorphic Cards with Holographic Borders */
+.premium-card {
+  background: rgba(8, 6, 21, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(167, 139, 250, 0.14);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.7);
+  transition: border-color 0.5s cubic-bezier(0.165, 0.84, 0.44, 1),
+              box-shadow 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
 
-/* write your css here */
-.glow-container {
-  position: fixed;
-  inset: 0;
-  z-index: -50;
+.premium-card:hover {
+  border-color: rgba(34, 211, 238, 0.35); /* Soft cyan holographic hover */
+  box-shadow: 0 12px 40px 0 rgba(34, 211, 238, 0.08),
+              0 0 20px 0 rgba(167, 139, 250, 0.05);
+}
+
+/* Rotating Planet inside Hero */
+@keyframes giant-planet-spin {
+  0% { background-position: 0% 0%; }
+  100% { background-position: 200% 0%; }
+}
+
+@keyframes float-giant {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(1deg); }
+}
+
+.hero-giant-planet {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #a78bfa 4%, #7c3aed 20%, #4c1d95 60%, #03001e 95%);
+  box-shadow: -12px -12px 35px rgba(0, 0, 0, 0.9) inset,
+              0 0 25px rgba(167, 139, 250, 0.3);
+  position: relative;
   overflow: hidden;
-  pointer-events: none;
+  animation: float-giant 7s ease-in-out infinite;
 }
 
-.glow {
+.hero-giant-planet::before {
+  content: "";
   position: absolute;
-  width: 420px;
-  height: 420px;
-  border-radius: 55% 45% 60% 40%;
-  filter: blur(90px);
-  opacity: 0.95;
-  will-change: transform;
+  inset: 0;
+  background-image: radial-gradient(rgba(34, 211, 238, 0.3) 15%, transparent 20%),
+                    radial-gradient(rgba(244, 114, 182, 0.2) 10%, transparent 15%);
+  background-size: 30px 30px;
+  background-position: 0 0, 15px 15px;
+  border-radius: 50%;
+  animation: giant-planet-spin 20s linear infinite;
+  opacity: 0.7;
 }
 
-/* Orb colors */
-.orb-1 {
-  background: radial-gradient(circle, rgba(255, 176, 207, 0.7), transparent 65%);
-  top: -150px;
-  left: -200px;
-  animation: float1 8s ease-in-out infinite;
+/* Spaceship Flyby Animation */
+@keyframes spaceship-orbit {
+  0% { transform: translate(-10vw, 30px) rotate(10deg) scale(0.5); opacity: 0; }
+  5% { opacity: 0.6; }
+  85% { opacity: 0.6; }
+  100% { transform: translate(95vw, -30px) rotate(10deg) scale(0.5); opacity: 0; }
 }
 
-.orb-2 {
-  background: radial-gradient(circle, rgba(80, 160, 255, 0.7), transparent 65%);
-  top: 50%;
-  right: -300px;
-  animation: float2 14s ease-in-out infinite;
+.spaceship-flyby {
+  position: absolute;
+  width: 35px;
+  height: 20px;
+  pointer-events: none;
+  z-index: 5;
+  opacity: 0;
+  animation: spaceship-orbit 24s linear infinite;
+  animation-delay: 4s;
 }
 
-.orb-3 {
-  background: radial-gradient(circle, rgba(120, 255, 180, 0.65), transparent 65%);
-  top: -100px;
-  right: 10%;
-  animation: float3 7s ease-in-out infinite;
+/* Soft Glow highlights */
+.cyan-glow-text {
+  text-shadow: 0 0 8px rgba(34, 211, 238, 0.4);
 }
 
-.orb-4 {
-  background: radial-gradient(circle, rgba(133, 19, 241, 0.65), transparent 65%);
-  bottom: -250px;
-  left: 15%;
-  animation: float4 12s ease-in-out infinite;
+.pink-glow-text {
+  text-shadow: 0 0 8px rgba(244, 114, 182, 0.4);
 }
 
-/* Motion paths (ONLY transform & opacity) */
-@keyframes float1 {
-  0%   { transform: translate(0,0) scale(1); }
-  25%  { transform: translate(200px, -180px) scale(1.05); }
-  50%  { transform: translate(-150px, 200px) scale(1); }
-  75%  { transform: translate(180px, 150px) scale(1.04); }
-  100% { transform: translate(0,0) scale(1); }
+.purple-glow-text {
+  text-shadow: 0 0 8px rgba(167, 139, 250, 0.4);
 }
 
-@keyframes float2 {
-  0%   { transform: translate(0,0) scale(1); }
-  25%  { transform: translate(-200px, -200px) scale(1.06); }
-  50%  { transform: translate(150px, 200px) scale(1.02); }
-  75%  { transform: translate(-180px, -150px) scale(1.05); }
-  100% { transform: translate(0,0) scale(1); }
-}
-
-@keyframes float3 {
-  0%   { transform: translate(0,0) scale(1); }
-  25%  { transform: translate(180px, 200px) scale(1.05); }
-  50%  { transform: translate(-200px, -180px) scale(1); }
-  75%  { transform: translate(150px, -200px) scale(1.04); }
-  100% { transform: translate(0,0) scale(1); }
-}
-
-@keyframes float4 {
-  0%   { transform: translate(0,0) scale(1); }
-  25%  { transform: translate(-180px, 180px) scale(1.06); }
-  50%  { transform: translate(200px, -150px) scale(1.02); }
-  75%  { transform: translate(-150px, -200px) scale(1.05); }
-  100% { transform: translate(0,0) scale(1); }
-}
-
-/* Accessibility & performance */
-@media (prefers-reduced-motion: reduce) {
-  .glow {
-    animation: none;
-  }
-}
-
-
-
-
-
-
-::selection {
-  background-color: #4ffde6dc; 
-  color: #000;
-}
-
+/* Handwriting and Fading */
 @keyframes handwriting {
   from { stroke-dashoffset: 1000; }
   to { stroke-dashoffset: 0; }
@@ -118,21 +113,13 @@
 }
 
 @keyframes fadeIn {
-   0% {
-      opacity: 0.8;
-   }
-  
-   100% {
-      opacity: 1;
-   }
+  0% { opacity: 0.8; }
+  100% { opacity: 1; }
 }
 
 .page-fade {
   animation: fadeIn 1s ease-in-out forwards;
 }
-
-
-
 
 @keyframes gradient {
   0% { background-position: 0% 50%; }
@@ -142,10 +129,8 @@
 
 .animate-gradient {
   background-size: 200% 200%;
-  animation: gradient 2s ease infinite;
+  animation: gradient 3s ease infinite;
 }
-
-
 
 .montserrat-font {
   font-family: "Montserrat", sans-serif;
@@ -154,44 +139,23 @@
   font-style: normal;
 }
 
-
-
-/* Scrollbar width */
+/* Custom Scrollbar */
 ::-webkit-scrollbar {
-    width: 4px;
+  width: 5px;
+  height: 5px;
 }
 
-/* Scrollbar track */
 ::-webkit-scrollbar-track {
-    background: #1e293b;
-    border-radius: 1px;
+  background: #03010b;
 }
 
-/* Scrollbar thumb with cyan gradient and top sparkle effect */
 ::-webkit-scrollbar-thumb {
-    width: 5px;
-    max-width: 5px;
-    border-radius: 8px;
-    /* border: solid #1e293b; */
-    background: linear-gradient(to bottom,
-        rgba(255,255,255,0.8) 0%, /* sparkle at top */
-        
-        rgba(6,182,212,0.3) 100%);
-    background-size: 200% 200%;
-    animation: shimmer 3s ease-in-out infinite;
-    /* box-shadow: 0 0 6px rgba(6,182,212,0.4); */
+  background: linear-gradient(to bottom, rgba(167, 139, 250, 0.35) 0%, rgba(6, 182, 212, 0.25) 100%);
+  border-radius: 4px;
 }
 
-/* Hover effect on thumb */
 ::-webkit-scrollbar-thumb:hover {
-    width: 5px;
-    max-width: 5px;
-    background: linear-gradient(to bottom,
-        rgba(255,255,255,1) 0%, /* brighter sparkle */
-       
-        rgba(6,182,212,0.4) 100%);
-    animation: shimmer 1.5s ease-in-out infinite;
-    /* box-shadow: 0 0 10px rgba(6,182,212,0.6); */
+  background: linear-gradient(to bottom, rgba(167, 139, 250, 0.6) 0%, rgba(6, 182, 212, 0.5) 100%);
 }
 
 @keyframes planeTilt {
@@ -201,46 +165,77 @@
   75% { transform: rotateY(-15deg) rotateX(-5deg) translateY(5px); }
 }
 
-
-/* Shimmer animation */
-@keyframes shimmer {
-    0% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-    100% { background-position: 0% 50%; }
-}
-
 html {
   scroll-behavior: smooth;
-  transition-duration: 6000ms;
 }
 
-div{
+div[id] {
   scroll-margin-top: 8rem;
 }
 
-
-.tooltip {
-  position: relative;
-  display: inline-block;
-  border-bottom: 1px dotted black; /* If you want dots under the hoverable text */
+/* React Flow details */
+.react-flow__node {
+  border: 1px solid rgba(167, 139, 250, 0.2) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3) !important;
 }
 
-/* Tooltip text */
-.tooltip .tooltiptext {
-  visibility: hidden;
-  width: 120px;
-  background-color: black;
-  color: #fff;
-  text-align: center;
-  padding: 5px 0;
-  border-radius: 6px;
- 
-  /* Position the tooltip text - see examples below! */
-  position: absolute;
-  z-index: 1;
+.react-flow__controls button {
+  background: rgba(13, 10, 31, 0.8) !important;
+  color: #fff !important;
+  border-bottom: 1px solid rgba(167, 139, 250, 0.2) !important;
+  fill: #fff !important;
 }
 
-/* Show the tooltip text when you mouse over the tooltip container */
-.tooltip:hover .tooltiptext {
-  visibility: visible;
+.react-flow__controls button:hover {
+  background: rgba(34, 211, 238, 0.25) !important;
 }
+
+/* Scanline grid texture for sci-fi terminal boards */
+.bg-scanlines {
+  background: linear-gradient(
+    rgba(18, 16, 16, 0) 50%, 
+    rgba(0, 0, 0, 0.15) 50%
+  );
+  background-size: 100% 4px;
+}
+
+/* Futuristic Holographic Graph Nodes */
+.hologram-node-core {
+  background: rgba(18, 8, 43, 0.8) !important;
+  backdrop-filter: blur(8px) !important;
+  border: 2px solid #8b5cf6 !important;
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.35) !important;
+  transition: all 0.3s ease !important;
+}
+.hologram-node-core:hover {
+  box-shadow: 0 0 32px rgba(139, 92, 246, 0.6) !important;
+  transform: scale(1.05) !important;
+}
+
+.hologram-node {
+  background: rgba(9, 7, 24, 0.85) !important;
+  backdrop-filter: blur(8px) !important;
+  border-width: 1px !important;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) !important;
+}
+
+.hologram-node:hover {
+  transform: scale(1.08) !important;
+  color: #ffffff !important;
+}
+
+/* Category borders and glows */
+.category-languages { border-color: rgba(34, 211, 238, 0.35) !important; }
+.category-languages:hover { border-color: rgba(34, 211, 238, 0.95) !important; box-shadow: 0 0 22px rgba(34, 211, 238, 0.45) !important; }
+
+.category-frontend { border-color: rgba(52, 211, 153, 0.35) !important; }
+.category-frontend:hover { border-color: rgba(52, 211, 153, 0.95) !important; box-shadow: 0 0 22px rgba(52, 211, 153, 0.45) !important; }
+
+.category-backend { border-color: rgba(167, 139, 250, 0.35) !important; }
+.category-backend:hover { border-color: rgba(167, 139, 250, 0.95) !important; box-shadow: 0 0 22px rgba(167, 139, 250, 0.45) !important; }
+
+.category-devops { border-color: rgba(168, 85, 247, 0.35) !important; }
+.category-devops:hover { border-color: rgba(168, 85, 247, 0.95) !important; box-shadow: 0 0 22px rgba(168, 85, 247, 0.45) !important; }
+
+.category-tools { border-color: rgba(5, 150, 105, 0.35) !important; }
+.category-tools:hover { border-color: rgba(5, 150, 105, 0.95) !important; box-shadow: 0 0 22px rgba(5, 150, 105, 0.45) !important; }
